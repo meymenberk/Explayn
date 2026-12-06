@@ -21,8 +21,8 @@ Workers never edit the same file at the same time; ownership is the "Files owned
 
 | # | Task | Owner | Status | Branch / worktree | Files owned |
 |---|---|---|---|---|---|
-| P1 | Split `mobile/App.js` into `mobile/src/` modules. Pure refactor, no visual or behaviour change. Update the App.js map in README. | worker `refactor` (pane w1:pE) | review (commit 5a4abf0, sent to agy QA) | `refactor` / `../explayn-refactor` | `mobile/App.js`, `mobile/src/**`, README.md (map section) |
-| QA | agy QA agent `qa` (pane w1:pF), brief sent, READY | supervisor | done | none | none |
+| P1 | Split `mobile/App.js` into `mobile/src/` modules. Pure refactor, no visual or behaviour change. Update the App.js map in README. | worker `refactor` (pane w1:pE) | review (commit 5a4abf0, QA interrupted, re-send) | `refactor` / `.worktrees/refactor` | `mobile/App.js`, `mobile/src/**`, README.md (map section) |
+| QA | agy QA agent `qa` (pane w1:pF), new brief sent, confirmed | supervisor | done | none | none |
 | A | Game page: design proposal first, needs user OK, then build | worker `gamepage` | todo (after P1) | `gamepage` | `mobile/src/screens/GamePage.js` (+ README game-page section) |
 | B | Chat backend `/server` (Node, holds ANTHROPIC_API_KEY, cheapest model, mocked tests) | worker `chat` | todo (after P1) | `chat` | `server/**`, `mobile/src/api/askBot.js`, README chat section |
 | C | Real QR scanning with expo-camera (SDK 58), web keeps simulated fallback | worker `qr` | todo (after P1) | `qr` | `mobile/src/components/Scanner.js`, package.json/app.json (via `npx expo install`), README scanner section |
