@@ -1,4 +1,4 @@
-import { ImageBackground, StyleSheet, Text, View } from 'react-native';
+import { Image, StyleSheet, Text, View } from 'react-native';
 import { C, F, hard } from '../../constants/data';
 
 const paper = require('../../../assets/images/parchment.jpg');
@@ -11,11 +11,12 @@ export const SEPIA = '#6E4B2A';
 export function Sheet({ children, footer, style }) {
   return (
     <View style={[s.sheet, style]}>
-      <ImageBackground source={paper} resizeMode="cover" style={s.paper} imageStyle={[s.fillImg, { opacity: 0.4 }]}>
+      <View style={s.paper}>
+        <Image source={paper} resizeMode="cover" style={s.texture} />
         <View style={s.aged} pointerEvents="none" />
         <View style={s.inner}>{children}</View>
         {footer ? <Text style={s.footer}>{footer}</Text> : null}
-      </ImageBackground>
+      </View>
     </View>
   );
 }
@@ -40,9 +41,9 @@ export function Kicker({ children }) {
 const s = StyleSheet.create({
   sheet: { borderWidth: 3, borderColor: '#000', backgroundColor: C.panel, ...hard(6) },
   paper: { overflow: 'hidden' },
-  fillImg: { width: '100%', height: '100%' }, // web otherwise sizes the image to its 512px source height
+  texture: { ...StyleSheet.absoluteFill, width: '100%', height: '100%', opacity: 0.4 },
   // Two inset borders fake the browned edge of old paper.
-  aged: { ...StyleSheet.absoluteFillObject, borderWidth: 3, borderColor: 'rgba(140,90,40,0.22)' },
+  aged: { ...StyleSheet.absoluteFill, borderWidth: 3, borderColor: 'rgba(140,90,40,0.22)' },
   inner: { paddingHorizontal: 18, paddingTop: 18, paddingBottom: 14, gap: 14 },
   footer: { fontFamily: TYPE, fontSize: 15, color: SEPIA, textAlign: 'center', paddingBottom: 12 },
   divider: { flexDirection: 'row', alignItems: 'center', gap: 6, marginVertical: 2 },

@@ -61,6 +61,8 @@ export default function App() {
     <SafeAreaProvider>
     <SafeAreaView style={s.screen}>
       <StatusBar style="light" />
+      {/* Absolute children ignore the SafeAreaView's padding, so they live inside this plain container: it sits inside the safe area. */}
+      <View style={s.stage}>
       {/* Menu zooms into the shelf and fades while the game page rises in. */}
       <Animated.View
         pointerEvents={game ? 'none' : 'auto'}
@@ -72,6 +74,7 @@ export default function App() {
       {/* Above both screens so the chat can be opened on the game page too. */}
       <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, game && { transform: [{ translateY: 12 }] }]}>
         <GameMasterButton onPress={() => ask()} />
+      </View>
       </View>
       <Chat visible={chatting} onClose={() => setChatting(false)} game={game} section={section} />
 
@@ -92,6 +95,7 @@ export default function App() {
 }
 
 const s = StyleSheet.create({
+  stage: { flex: 1 },
   screen: { flex: 1, backgroundColor: C.wall, overflow: 'hidden' }, // the zoomed-out menu must not widen the page
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center', padding: 24 },
   sheet: { backgroundColor: C.panel, borderWidth: 4, borderColor: '#000', padding: 20, alignItems: 'center', gap: 14, width: '100%', maxWidth: 360, ...hard(8) },

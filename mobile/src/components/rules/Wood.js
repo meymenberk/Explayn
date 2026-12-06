@@ -1,4 +1,4 @@
-import { ImageBackground, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { C } from '../../constants/data';
 
 const grain = require('../../../assets/images/wood.png');
@@ -8,10 +8,11 @@ export const TYPE = 'SpecialElite_400Regular'; // typewriter face; covers Turkis
 // `faint`: flat palette-C wood with the grain barely showing (rails, card, base).
 export function Wood({ style, children, faint, ...rest }) {
   return (
-    <ImageBackground source={grain} resizeMode="cover" style={[faint && s.flat, style]} imageStyle={[s.fill, faint && s.faintImg]} {...rest}>
+    <View style={[faint && s.flat, style]} {...rest}>
+      <Image source={grain} resizeMode="cover" style={[s.fill, faint && s.faintImg]} />
       {!faint && <View style={s.glaze} pointerEvents="none" />}
       {children}
-    </ImageBackground>
+    </View>
   );
 }
 
@@ -29,8 +30,8 @@ export function CarvedButton({ label, onPress, a11y }) {
 }
 
 const s = StyleSheet.create({
-  fill: { width: '100%', height: '100%' }, // web otherwise sizes the image to its source height
-  glaze: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(42,28,20,0.6)' },
+  fill: { ...StyleSheet.absoluteFill, width: '100%', height: '100%' }, // width/height: web otherwise sizes the image to its source
+  glaze: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(42,28,20,0.6)' },
   flat: { backgroundColor: C.woodDark },
   faintImg: { opacity: 0.12 },
   // Inset bevel: shadowed top/left walls, lit bottom/right walls.
