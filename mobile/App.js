@@ -65,8 +65,8 @@ export default function App() {
       <GameMasterButton onPress={() => setChatting(true)} />
       </Animated.View>
 
-      {game && <GamePage nav={nav} onBack={goBack} />}
-      <Chat visible={chatting} onClose={() => setChatting(false)} />
+      {game && <GamePage id={game} nav={nav} onBack={goBack} />}
+      <Chat visible={chatting} onClose={() => setChatting(false)} game={game} />
 
       <Modal visible={scanning} transparent animationType="fade" onRequestClose={() => setScanning(false)}>
         <View style={s.overlay}>
