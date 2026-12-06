@@ -35,7 +35,8 @@ Never print, log or commit a key. To check one is present, use `grep -c '^FAL_KE
 README.md                 this file
 design/                   early style explorations (A: Tabletop, B: Game Night, C: Bold Blocks); historical only
 mobile/                   the Expo (React Native) app
-  App.js                  the whole app today (single file, see below)
+  App.js                  app state, transitions and modals; imports everything from src/
+  src/                    constants/, components/, screens/, api/, styles.js (see below)
   app.json, index.js      Expo config / entry
   assets/images/          all generated art (fal.ai), see "Assets"
   scripts/gen-images.mjs  regenerates art via fal.ai
@@ -45,25 +46,23 @@ mobile/                   the Expo (React Native) app
 
 Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the browser preview. Only extra dependency: `@expo-google-fonts/press-start-2p` (pixel font) + `expo-font`. Add packages with `npx expo install <pkg>`, not `npm install`.
 
-### `mobile/App.js` map
+### `mobile/App.js` and `mobile/src/` map
 
-Everything is in one file for now, top to bottom:
+`App.js` holds the app state (query, library, scanner, selected box, open game, chat), the menu ⇄ game-page transition (`nav` animated value, `openGame`, `goBack`, `onShelfPress`) and the scanner/chat modals. Everything else lives in `src/`. Each component keeps its own `StyleSheet`; styles used by several files are in `src/styles.js` (`shared`).
 
-| Piece | What it does |
+| File | What it holds |
 |---|---|
-| `img`, `spineImg` | `require`s for every image. Emblems (square) and spines (3:1). |
-| `GAMES` | Game catalogue: `name`, `meta` (players · time), spine size `w`/`h`. **`h` must equal `3 * w`** (asserted at load). |
-| `SAVED`, `POPULAR` | Which games appear on the two main-menu shelves (hard-coded demo data). |
-| `PER_SHELF`, `SHELF_H`, `PULL_MS` | Full-library games per row, shelf height, pull-out time before the game page opens. |
-| `askBot()` | Game Master chat backend seam. |
-| `C`, `F` | Colour palette and pixel font name. |
-| `Spine` | One box on a shelf. Rotates the landscape spine art upright. Animates "pulled out" when `selected`. |
-| `Shelf` | Plaque + dark compartment + wooden plank, horizontal scroll of spines. |
-| `PixelButton`, `SearchBar`, `Scanner`, `GameMasterButton`, `Chat` | UI pieces. |
-| `App` | State, main menu, full library, game page, transition, modals. |
-| `s` (StyleSheet) | All styles at the bottom. |
+| `src/constants/data.js` | `img`, `spineImg` (`require`s for every image: emblems square, spines 3:1); `GAMES` (`name`, `meta`, spine `w`/`h`, **`h` must equal `3 * w`**, asserted at load); `SAVED`, `POPULAR` (demo shelves); `PER_SHELF`, `SHELF_H`, `PULL_MS`; palette `C`, font `F`, `hard()` shadow helper. |
+| `src/api/askBot.js` | `askBot()`, Game Master chat backend seam. |
+| `src/styles.js` | Styles shared by several files: `btnText`, `panelTitle`, `bookcase`, `plaque`, `plaqueText`. |
+| `src/components/Spine.js` | One box on a shelf. Rotates the landscape spine art upright. Animates "pulled out" when `selected`. |
+| `src/components/Shelf.js` | Plaque + dark compartment + wooden plank, horizontal scroll of spines. |
+| `src/components/PixelButton.js`, `SearchBar.js`, `Scanner.js`, `GameMasterButton.js`, `Chat.js` | UI pieces. |
+| `src/screens/MainMenu.js` | Scrolling menu: logo, search, scan panel, SAVED/POPULAR shelves, library button; shows `Library` when the library is open. |
+| `src/screens/Library.js` | Full-library bookcase (`PER_SHELF` per row). |
+| `src/screens/GamePage.js` | Game page placeholder (only ◀ BACK) with the rise-in animation. Design it here. |
 
-When the game page gets designed, split it into its own file (e.g. `mobile/src/GamePage.js`) instead of growing `App.js`. If you add real navigation, Expo Router is the recommended way (see `mobile/AGENTS.md`).
+If you add real navigation, Expo Router is the recommended way (see `mobile/AGENTS.md`).
 
 ## Main menu: how it behaves (current spec)
 
@@ -84,7 +83,7 @@ Top to bottom:
 
 Look: **realistic pixel art**, dark wood bookcase. Not cute (the first "cute" version was rejected).
 
-- Palette (`C` in App.js): wall `#2A1C14`, wood `#6B4329` / light `#8A5A38` / dark `#3E2617`, panel cream `#F0E2C4`, accent gold `#D9A441`, ink `#2A1C14`.
+- Palette (`C` in `src/constants/data.js`): wall `#2A1C14`, wood `#6B4329` / light `#8A5A38` / dark `#3E2617`, panel cream `#F0E2C4`, accent gold `#D9A441`, ink `#2A1C14`.
 - Font: Press Start 2P for titles, buttons and labels. The system font is fine for body text and inputs (readability).
 - Square corners, thick black borders (3–4 px), **hard offset shadows** (`hard(n)` helper, no blur).
 - Game boxes stand upright **side by side with only the spine showing**, like a real shelf, with varied heights.
@@ -119,14 +118,14 @@ Which model is used for what (learned the hard way):
 ### Adding a game
 
 1. Add square-emblem and spine jobs to `jobs` in `gen-images.mjs` (spine via `ideogram` + `SPINE3(...)` + `FLAT`). Run the script and check the images.
-2. Add `require`s to `img` and `spineImg` in `App.js`.
+2. Add `require`s to `img` and `spineImg` in `src/constants/data.js`.
 3. Add it to `GAMES` with `w` (about 50–75) and `h = 3 * w`.
 4. Optionally add it to `SAVED` / `POPULAR`. It always appears in the full library.
 
 ## Game Master chat
 
-- UI: `GameMasterButton` + `Chat` in `App.js`.
-- Backend seam: `askBot(messages)`. If `EXPO_PUBLIC_CHAT_URL` is set, it POSTs `{ messages: [{ role, content }, ...] }` there and expects `{ reply: "..." }`. Otherwise it returns a fixed demo reply.
+- UI: `src/components/GameMasterButton.js` + `Chat.js`.
+- Backend seam: `askBot(messages)` in `src/api/askBot.js`. If `EXPO_PUBLIC_CHAT_URL` is set, it POSTs `{ messages: [{ role, content }, ...] }` there and expects `{ reply: "..." }`. Otherwise it returns a fixed demo reply.
 - Plan: connect it to Claude. **There is no free Claude API**: it is pay-per-token (the cheapest model, Claude Haiku 5.5, is about $0.10 / 1M input and $0.50 / 1M output tokens). The free claude.ai plan cannot be used from an app.
 - **The Claude API key must never be in the app bundle** (anyone could extract it). Build a small server (or serverless function) that holds the key, calls Claude, and is what `EXPO_PUBLIC_CHAT_URL` points to.
 
