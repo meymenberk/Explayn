@@ -86,9 +86,10 @@
   },
   "page": 3,
   "size": [
-   222,
-   320
-  ]
+   444,
+   640
+  ],
+  "upscaled": true
  },
  {
   "key": "dev_monopoly",
@@ -99,9 +100,10 @@
   },
   "page": 3,
   "size": [
-   222,
-   320
-  ]
+   444,
+   640
+  ],
+  "upscaled": true
  },
  {
   "key": "dev_road_building",
@@ -112,9 +114,10 @@
   },
   "page": 3,
   "size": [
-   229,
-   320
-  ]
+   458,
+   640
+  ],
+  "upscaled": true
  },
  {
   "key": "dev_invention",
@@ -125,9 +128,10 @@
   },
   "page": 3,
   "size": [
-   227,
-   320
-  ]
+   454,
+   640
+  ],
+  "upscaled": true
  },
  {
   "key": "dev_knight",
@@ -138,9 +142,10 @@
   },
   "page": 3,
   "size": [
-   227,
-   320
-  ]
+   454,
+   640
+  ],
+  "upscaled": true
  },
  {
   "key": "dev_back",
@@ -151,9 +156,10 @@
   },
   "page": 3,
   "size": [
-   226,
-   320
-  ]
+   452,
+   640
+  ],
+  "upscaled": true
  },
  {
   "key": "hex_hills",
@@ -244,7 +250,8 @@
   "size": [
    1200,
    160
-  ]
+  ],
+  "upscaled": true
  },
  {
   "key": "piece_road",
@@ -255,9 +262,10 @@
   },
   "page": 3,
   "size": [
-   253,
-   126
-  ]
+   506,
+   252
+  ],
+  "upscaled": true
  },
  {
   "key": "piece_settlement",
@@ -268,9 +276,10 @@
   },
   "page": 3,
   "size": [
-   290,
-   185
-  ]
+   580,
+   370
+  ],
+  "upscaled": true
  },
  {
   "key": "piece_city",
@@ -281,9 +290,10 @@
   },
   "page": 3,
   "size": [
-   250,
-   233
-  ]
+   500,
+   466
+  ],
+  "upscaled": true
  },
  {
   "key": "piece_robber",
@@ -294,9 +304,10 @@
   },
   "page": 3,
   "size": [
-   178,
-   235
-  ]
+   356,
+   470
+  ],
+  "upscaled": true
  },
  {
   "key": "piece_dice",
@@ -398,9 +409,10 @@
   },
   "page": 6,
   "size": [
-   895,
-   580
-  ]
+   1200,
+   778
+  ],
+  "upscaled": true
  },
  {
   "key": "ex_hand_limit",
@@ -411,9 +423,10 @@
   },
   "page": 7,
   "size": [
-   741,
-   319
-  ]
+   1200,
+   517
+  ],
+  "upscaled": true
  },
  {
   "key": "ex_robber",
@@ -424,9 +437,10 @@
   },
   "page": 7,
   "size": [
-   895,
-   525
-  ]
+   1200,
+   704
+  ],
+  "upscaled": true
  },
  {
   "key": "ex_trade_players",
@@ -437,9 +451,10 @@
   },
   "page": 7,
   "size": [
-   427,
-   384
-  ]
+   854,
+   768
+  ],
+  "upscaled": true
  },
  {
   "key": "ex_bank_trade",
@@ -450,9 +465,10 @@
   },
   "page": 8,
   "size": [
-   805,
-   231
-  ]
+   1200,
+   344
+  ],
+  "upscaled": true
  },
  {
   "key": "harbor_3_1",
@@ -489,9 +505,10 @@
   },
   "page": 8,
   "size": [
-   675,
-   533
-  ]
+   1200,
+   948
+  ],
+  "upscaled": true
  },
  {
   "key": "ex_harbor_2_1",
@@ -502,9 +519,10 @@
   },
   "page": 8,
   "size": [
-   569,
-   535
-  ]
+   1138,
+   1070
+  ],
+  "upscaled": true
  },
  {
   "key": "cost_road",
@@ -528,9 +546,10 @@
   },
   "page": 8,
   "size": [
-   793,
-   517
-  ]
+   1200,
+   782
+  ],
+  "upscaled": true
  },
  {
   "key": "ex_road_placement",
@@ -606,9 +625,10 @@
   },
   "page": 10,
   "size": [
-   866,
-   607
-  ]
+   1200,
+   841
+  ],
+  "upscaled": true
  },
  {
   "key": "cost_dev",
@@ -671,8 +691,9 @@
   },
   "page": 12,
   "size": [
-   655,
-   580
-  ]
+   1200,
+   1063
+  ],
+  "upscaled": true
  }
 ]
