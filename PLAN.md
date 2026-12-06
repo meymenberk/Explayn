@@ -59,3 +59,4 @@ P1 → then A/B/C merged one at a time by the supervisor, each after agy PASS. R
 - 2026-12-06: B agy PASS (note: replies show raw markdown **; follow-up). Merged. A rebased onto main (README conflict resolved), sent to QA.
 - 2026-12-06: A FAIL (Game Master button unusable on game page) -> fixed by worker-1 -> PASS. Markdown follow-up by worker-2 merged. A merged; web export on main clean. Waiting for user to check Catan.
 - 2026-12-06: NEW GOAL Catan page. PDF moved to mobile/assets/rules/catan/Catan.pdf (9ddea9f). FAL_KEY present. No pdftoppm/pymupdf installed (PIL yes). G1/G2/G3 assigned.
+- 2026-12-06: G1 done (325cdbf, 52 crops) -> QA. G2 done (dc300e9), aligning image keys. G3 proposal v1: parchment used (FLUX), divider + header banner rejected (3 gens). User: header must be real textured wood with carved CATAN + icons, typewriter font on parchment, use fal.ai a lot -> +10 gens allowed for v2. Defaults: TR labels, keep GM button with spacing.
