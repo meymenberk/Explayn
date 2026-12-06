@@ -1,0 +1,678 @@
+[
+ {
+  "key": "res_brick",
+  "file": "res_brick.webp",
+  "what": {
+   "tr": "Tuğla kaynak kartı",
+   "en": "Brick resource card"
+  },
+  "page": 3,
+  "size": [
+   222,
+   320
+  ]
+ },
+ {
+  "key": "res_lumber",
+  "file": "res_lumber.webp",
+  "what": {
+   "tr": "Odun kaynak kartı",
+   "en": "Lumber (wood) resource card"
+  },
+  "page": 3,
+  "size": [
+   222,
+   320
+  ]
+ },
+ {
+  "key": "res_wool",
+  "file": "res_wool.webp",
+  "what": {
+   "tr": "Yün kaynak kartı",
+   "en": "Wool resource card"
+  },
+  "page": 3,
+  "size": [
+   229,
+   320
+  ]
+ },
+ {
+  "key": "res_grain",
+  "file": "res_grain.webp",
+  "what": {
+   "tr": "Buğday kaynak kartı",
+   "en": "Grain resource card"
+  },
+  "page": 3,
+  "size": [
+   227,
+   320
+  ]
+ },
+ {
+  "key": "res_ore",
+  "file": "res_ore.webp",
+  "what": {
+   "tr": "Demir kaynak kartı",
+   "en": "Ore resource card"
+  },
+  "page": 3,
+  "size": [
+   227,
+   320
+  ]
+ },
+ {
+  "key": "res_back",
+  "file": "res_back.webp",
+  "what": {
+   "tr": "Kaynak kartı arkası",
+   "en": "Resource card back"
+  },
+  "page": 3,
+  "size": [
+   228,
+   320
+  ]
+ },
+ {
+  "key": "dev_vp",
+  "file": "dev_vp.webp",
+  "what": {
+   "tr": "Zafer Puanı gelişim kartı",
+   "en": "Victory Point development card"
+  },
+  "page": 3,
+  "size": [
+   222,
+   320
+  ]
+ },
+ {
+  "key": "dev_monopoly",
+  "file": "dev_monopoly.webp",
+  "what": {
+   "tr": "Monopol gelişim kartı",
+   "en": "Monopoly development card"
+  },
+  "page": 3,
+  "size": [
+   222,
+   320
+  ]
+ },
+ {
+  "key": "dev_road_building",
+  "file": "dev_road_building.webp",
+  "what": {
+   "tr": "Yol Yapımı gelişim kartı",
+   "en": "Road Building development card"
+  },
+  "page": 3,
+  "size": [
+   229,
+   320
+  ]
+ },
+ {
+  "key": "dev_invention",
+  "file": "dev_invention.webp",
+  "what": {
+   "tr": "İcat gelişim kartı",
+   "en": "Invention (Year of Plenty) development card"
+  },
+  "page": 3,
+  "size": [
+   227,
+   320
+  ]
+ },
+ {
+  "key": "dev_knight",
+  "file": "dev_knight.webp",
+  "what": {
+   "tr": "Şövalye gelişim kartı",
+   "en": "Knight development card"
+  },
+  "page": 3,
+  "size": [
+   227,
+   320
+  ]
+ },
+ {
+  "key": "dev_back",
+  "file": "dev_back.webp",
+  "what": {
+   "tr": "Gelişim kartı arkası",
+   "en": "Development card back"
+  },
+  "page": 3,
+  "size": [
+   226,
+   320
+  ]
+ },
+ {
+  "key": "hex_hills",
+  "file": "hex_hills.webp",
+  "what": {
+   "tr": "Taş Ocağı arazisi (Tuğla üretir)",
+   "en": "Hills hex (produces brick)"
+  },
+  "page": 3,
+  "size": [
+   217,
+   284
+  ]
+ },
+ {
+  "key": "hex_forest",
+  "file": "hex_forest.webp",
+  "what": {
+   "tr": "Orman arazisi (Odun üretir)",
+   "en": "Forest hex (produces lumber)"
+  },
+  "page": 3,
+  "size": [
+   172,
+   284
+  ]
+ },
+ {
+  "key": "hex_pasture",
+  "file": "hex_pasture.webp",
+  "what": {
+   "tr": "Mera arazisi (Yün üretir)",
+   "en": "Pasture hex (produces wool)"
+  },
+  "page": 3,
+  "size": [
+   172,
+   284
+  ]
+ },
+ {
+  "key": "hex_fields",
+  "file": "hex_fields.webp",
+  "what": {
+   "tr": "Tarla arazisi (Buğday üretir)",
+   "en": "Fields hex (produces grain)"
+  },
+  "page": 3,
+  "size": [
+   170,
+   284
+  ]
+ },
+ {
+  "key": "hex_mountains",
+  "file": "hex_mountains.webp",
+  "what": {
+   "tr": "Dağ arazisi (Demir üretir)",
+   "en": "Mountains hex (produces ore)"
+  },
+  "page": 3,
+  "size": [
+   172,
+   284
+  ]
+ },
+ {
+  "key": "hex_desert",
+  "file": "hex_desert.webp",
+  "what": {
+   "tr": "Çöl (kaynak üretmez)",
+   "en": "Desert hex (produces nothing)"
+  },
+  "page": 3,
+  "size": [
+   170,
+   284
+  ]
+ },
+ {
+  "key": "number_tokens",
+  "file": "number_tokens.webp",
+  "what": {
+   "tr": "18 sayı pulu ve adetleri (2–12, 7 yok)",
+   "en": "The 18 number tokens with counts (2–12, no 7)"
+  },
+  "page": 3,
+  "size": [
+   1200,
+   160
+  ]
+ },
+ {
+  "key": "piece_road",
+  "file": "piece_road.webp",
+  "what": {
+   "tr": "Yol figürü",
+   "en": "Road piece"
+  },
+  "page": 3,
+  "size": [
+   253,
+   126
+  ]
+ },
+ {
+  "key": "piece_settlement",
+  "file": "piece_settlement.webp",
+  "what": {
+   "tr": "Köy figürü",
+   "en": "Settlement piece"
+  },
+  "page": 3,
+  "size": [
+   290,
+   185
+  ]
+ },
+ {
+  "key": "piece_city",
+  "file": "piece_city.webp",
+  "what": {
+   "tr": "Şehir figürü",
+   "en": "City piece"
+  },
+  "page": 3,
+  "size": [
+   250,
+   233
+  ]
+ },
+ {
+  "key": "piece_robber",
+  "file": "piece_robber.webp",
+  "what": {
+   "tr": "Hırsız figürü",
+   "en": "Robber piece"
+  },
+  "page": 3,
+  "size": [
+   215,
+   237
+  ]
+ },
+ {
+  "key": "piece_dice",
+  "file": "piece_dice.webp",
+  "what": {
+   "tr": "İki zar",
+   "en": "The two dice"
+  },
+  "page": 3,
+  "size": [
+   300,
+   151
+  ]
+ },
+ {
+  "key": "frame_pieces",
+  "file": "frame_pieces.webp",
+  "what": {
+   "tr": "6 kıyı parçası (limanlar üstüne basılı)",
+   "en": "The 6 frame/sea pieces (harbors are printed on them)"
+  },
+  "page": 3,
+  "size": [
+   1095,
+   525
+  ]
+ },
+ {
+  "key": "cost_card",
+  "file": "cost_card.webp",
+  "what": {
+   "tr": "Yapı Maliyeti Kartı",
+   "en": "Building cost card"
+  },
+  "page": 3,
+  "size": [
+   378,
+   401
+  ]
+ },
+ {
+  "key": "special_longest_road",
+  "file": "special_longest_road.webp",
+  "what": {
+   "tr": "En Uzun Yol özel puan kartı (2 ZP)",
+   "en": "Longest Road special card (2 VP)"
+  },
+  "page": 3,
+  "size": [
+   345,
+   390
+  ]
+ },
+ {
+  "key": "special_largest_army",
+  "file": "special_largest_army.webp",
+  "what": {
+   "tr": "En Güçlü Ordu özel puan kartı (2 ZP)",
+   "en": "Largest Army special card (2 VP)"
+  },
+  "page": 3,
+  "size": [
+   345,
+   390
+  ]
+ },
+ {
+  "key": "ex_terrain_resources",
+  "file": "ex_terrain_resources.webp",
+  "what": {
+   "tr": "Araziler ve ürettikleri kaynaklar",
+   "en": "Each terrain and the resource it produces"
+  },
+  "page": 4,
+  "size": [
+   652,
+   1103
+  ]
+ },
+ {
+  "key": "ex_setup_map",
+  "file": "ex_setup_map.webp",
+  "what": {
+   "tr": "İlk oyun için başlangıç haritası (etiketli)",
+   "en": "Beginner setup map, labelled (pages 4–5)"
+  },
+  "page": 4,
+  "size": [
+   1200,
+   1041
+  ]
+ },
+ {
+  "key": "ex_production",
+  "file": "ex_production.webp",
+  "what": {
+   "tr": "Örnek: kaynak üretimi (zar 4 ve 8)",
+   "en": "Example: resource production (rolls 4 and 8)"
+  },
+  "page": 6,
+  "size": [
+   895,
+   580
+  ]
+ },
+ {
+  "key": "ex_hand_limit",
+  "file": "ex_hand_limit.webp",
+  "what": {
+   "tr": "7 atılınca 7’den fazla kartı olan yarısını geri verir",
+   "en": "On a 7, players with more than 7 cards return half"
+  },
+  "page": 7,
+  "size": [
+   741,
+   319
+  ]
+ },
+ {
+  "key": "ex_robber",
+  "file": "ex_robber.webp",
+  "what": {
+   "tr": "Örnek: hırsızı taşıma ve kart çalma",
+   "en": "Example: moving the robber and stealing a card"
+  },
+  "page": 7,
+  "size": [
+   895,
+   525
+  ]
+ },
+ {
+  "key": "ex_trade_players",
+  "file": "ex_trade_players.webp",
+  "what": {
+   "tr": "Örnek: oyuncular arası ticaret",
+   "en": "Example: trading with other players"
+  },
+  "page": 7,
+  "size": [
+   427,
+   384
+  ]
+ },
+ {
+  "key": "ex_bank_trade",
+  "file": "ex_bank_trade.webp",
+  "what": {
+   "tr": "Kasa ile ticaret: 4 aynı kart = 1 kart",
+   "en": "Bank trade: 4 of a kind for 1 card"
+  },
+  "page": 8,
+  "size": [
+   805,
+   231
+  ]
+ },
+ {
+  "key": "harbor_3_1",
+  "file": "harbor_3_1.webp",
+  "what": {
+   "tr": "3:1 limanı",
+   "en": "3:1 harbor"
+  },
+  "page": 8,
+  "size": [
+   552,
+   312
+  ]
+ },
+ {
+  "key": "harbor_2_1",
+  "file": "harbor_2_1.webp",
+  "what": {
+   "tr": "2:1 limanı (odun)",
+   "en": "2:1 harbor (lumber)"
+  },
+  "page": 8,
+  "size": [
+   552,
+   302
+  ]
+ },
+ {
+  "key": "ex_harbor_3_1",
+  "file": "ex_harbor_3_1.webp",
+  "what": {
+   "tr": "3:1 liman ticareti: 3 aynı kart = 1 kart",
+   "en": "3:1 harbor trade: 3 of a kind for 1 card"
+  },
+  "page": 8,
+  "size": [
+   675,
+   533
+  ]
+ },
+ {
+  "key": "ex_harbor_2_1",
+  "file": "ex_harbor_2_1.webp",
+  "what": {
+   "tr": "2:1 liman ticareti: 2 odun = 1 kart (örnekte demir)",
+   "en": "2:1 harbor trade: 2 lumber for 1 card (ore in the example)"
+  },
+  "page": 8,
+  "size": [
+   569,
+   535
+  ]
+ },
+ {
+  "key": "cost_road",
+  "file": "cost_road.webp",
+  "what": {
+   "tr": "Yol maliyeti: Tuğla + Odun",
+   "en": "Road cost: brick + lumber"
+  },
+  "page": 8,
+  "size": [
+   655,
+   205
+  ]
+ },
+ {
+  "key": "ex_edge_intersection",
+  "file": "ex_edge_intersection.webp",
+  "what": {
+   "tr": "Kenar ve kesişim noktası",
+   "en": "Edge and intersection"
+  },
+  "page": 8,
+  "size": [
+   793,
+   517
+  ]
+ },
+ {
+  "key": "ex_road_placement",
+  "file": "ex_road_placement.webp",
+  "what": {
+   "tr": "Örnek: yol nereye yapılabilir",
+   "en": "Example: where a road may be built"
+  },
+  "page": 9,
+  "size": [
+   910,
+   490
+  ]
+ },
+ {
+  "key": "ex_longest_road",
+  "file": "ex_longest_road.webp",
+  "what": {
+   "tr": "Örnek: En Uzun Yol hesaplama",
+   "en": "Example: counting the Longest Road"
+  },
+  "page": 9,
+  "size": [
+   910,
+   430
+  ]
+ },
+ {
+  "key": "cost_settlement",
+  "file": "cost_settlement.webp",
+  "what": {
+   "tr": "Köy maliyeti: Tuğla + Odun + Yün + Buğday",
+   "en": "Settlement cost: brick + lumber + wool + grain"
+  },
+  "page": 9,
+  "size": [
+   895,
+   193
+  ]
+ },
+ {
+  "key": "ex_distance_rule",
+  "file": "ex_distance_rule.webp",
+  "what": {
+   "tr": "Örnek: asgari uzaklık kuralı",
+   "en": "Example: the distance rule"
+  },
+  "page": 9,
+  "size": [
+   910,
+   370
+  ]
+ },
+ {
+  "key": "cost_city",
+  "file": "cost_city.webp",
+  "what": {
+   "tr": "Şehir maliyeti: 2 Buğday + 3 Demir",
+   "en": "City cost: 2 grain + 3 ore"
+  },
+  "page": 10,
+  "size": [
+   877,
+   210
+  ]
+ },
+ {
+  "key": "ex_city_upgrade",
+  "file": "ex_city_upgrade.webp",
+  "what": {
+   "tr": "Köyü şehre yükseltme",
+   "en": "Upgrading a settlement to a city"
+  },
+  "page": 10,
+  "size": [
+   866,
+   607
+  ]
+ },
+ {
+  "key": "cost_dev",
+  "file": "cost_dev.webp",
+  "what": {
+   "tr": "Gelişim kartı maliyeti: Yün + Buğday + Demir",
+   "en": "Development card cost: wool + grain + ore"
+  },
+  "page": 10,
+  "size": [
+   755,
+   214
+  ]
+ },
+ {
+  "key": "ex_final_board",
+  "file": "ex_final_board.webp",
+  "what": {
+   "tr": "Örnek: oyun sonu haritası",
+   "en": "Example: board at the end of a game"
+  },
+  "page": 11,
+  "size": [
+   1200,
+   1044
+  ]
+ },
+ {
+  "key": "ex_final_scores",
+  "file": "ex_final_scores.webp",
+  "what": {
+   "tr": "Örnek: oyun sonu puan tablosu",
+   "en": "Example: final score table"
+  },
+  "page": 11,
+  "size": [
+   570,
+   1645
+  ]
+ },
+ {
+  "key": "ex_variable_setup",
+  "file": "ex_variable_setup.webp",
+  "what": {
+   "tr": "Değişken kurulum: boş harita",
+   "en": "Variable setup: empty board layout"
+  },
+  "page": 12,
+  "size": [
+   655,
+   580
+  ]
+ },
+ {
+  "key": "ex_token_order",
+  "file": "ex_token_order.webp",
+  "what": {
+   "tr": "Değişken kurulum: sayı pullarının diziliş sırası",
+   "en": "Variable setup: number token placement order"
+  },
+  "page": 12,
+  "size": [
+   655,
+   580
+  ]
+ }
+]
