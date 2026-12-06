@@ -23,7 +23,7 @@ Workers never edit the same file at the same time; ownership is the "Files owned
 |---|---|---|---|---|---|
 | P1 | Split `mobile/App.js` into `mobile/src/` modules. Pure refactor, no visual or behaviour change. Update the App.js map in README. | worker `refactor` (pane w1:pE) | done (merged) | `refactor` / `.worktrees/refactor` | `mobile/App.js`, `mobile/src/**`, README.md (map section) |
 | QA | agy QA agent `qa` (pane w1:pF), new brief sent, confirmed | supervisor | done | none | none |
-| A | Game page (Catan only): info + video slot (expo-video, `video: null` placeholder) | worker-1 (w1:pJ) | review (rebased on main, agy QA) | `worker-1` (based on refactor) | `mobile/src/screens/GamePage.js`, `mobile/src/data/gameInfo.js`, `mobile/App.js`, package.json/lock, app.json, README game-page section |
+| A | Game page (Catan only): info + video slot (expo-video, `video: null` placeholder) | worker-1 (w1:pJ) | done (merged) | `worker-1` (based on refactor) | `mobile/src/screens/GamePage.js`, `mobile/src/data/gameInfo.js`, `mobile/App.js`, package.json/lock, app.json, README game-page section |
 | B | Game Master chat: free no-key AI (Pollinations), game-aware system prompt + Catan rules in our own words | worker-2 (w1:pG) | done (merged) | `worker-2` (based on refactor) | `mobile/src/api/askBot.js`, `mobile/src/components/Chat.js`, `mobile/src/data/rules/**`, README chat section |
 | C | Real QR scanning with expo-camera (SDK 58), web keeps simulated fallback | worker `qr` | todo (after P1) | `qr` | `mobile/src/components/Scanner.js`, package.json/app.json (via `npx expo install`), README scanner section |
 
@@ -44,3 +44,4 @@ P1 → then A/B/C merged one at a time by the supervisor, each after agy PASS. R
 - 2026-12-06: user task: game page + video slot + free chat with rulebook, Catan only. A -> worker-1, B -> worker-2, both branched from refactor. worker-3 idle. Merge order: P1, B, A (A owns App.js).
 - 2026-12-06: P1 agy PASS, merged into main, web export on main clean.
 - 2026-12-06: B agy PASS (note: replies show raw markdown **; follow-up). Merged. A rebased onto main (README conflict resolved), sent to QA.
+- 2026-12-06: A FAIL (Game Master button unusable on game page) -> fixed by worker-1 -> PASS. Markdown follow-up by worker-2 merged. A merged; web export on main clean. Waiting for user to check Catan.
