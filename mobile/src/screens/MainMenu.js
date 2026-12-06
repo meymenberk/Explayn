@@ -51,7 +51,7 @@ export default function MainMenu({ query, setQuery, library, setLibrary, onScan,
 const s = StyleSheet.create({
   content: { padding: 16, paddingBottom: 120, gap: 18, maxWidth: 520, width: '100%', alignSelf: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingTop: 8 },
-  logo: { width: 230, height: 80, backgroundColor: C.panel, borderWidth: 3, borderColor: '#000', ...hard(4) },
+  logo: { width: 230, height: 78 },
   libraryBtn: { alignSelf: 'stretch', alignItems: 'center', paddingVertical: 18 },
   qrPanel: { flexDirection: 'row', gap: 14, backgroundColor: C.panel, borderWidth: 4, borderColor: '#000', padding: 12, alignItems: 'center', ...hard(6) },
   qrImg: { width: 116, height: 116, borderWidth: 3, borderColor: '#000' },

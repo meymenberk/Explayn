@@ -74,7 +74,7 @@ If you add real navigation, Expo Router is the recommended way (see `mobile/AGEN
 
 Top to bottom:
 
-1. **Logo** (`explayn-logo.webp`, the official Explayn logo supplied by the user, trimmed; shown on a cream plaque so the dark-green wordmark reads on the dark wood). In the full library a ◀ BACK button sits on the right. The old fal.ai `logo.webp` is no longer used.
+1. **Logo** (`explayn-logo.webp`, the official Explayn logo supplied by the user, trimmed, white background made transparent). In the full library a ◀ BACK button sits on the right. The old fal.ai `logo.webp` is no longer used.
 2. **Search bar**: big, full width, always visible. Filters every shelf on screen by game name (case-insensitive substring). ✕ clears it.
 3. **SCAN A BOX** panel → opens the scanner modal. Demo: a green line sweeps for 2 s, then "FOUND: CATAN" → OPEN GAME goes straight to the game page.
 4. **Bookcase** with two shelves: **SAVED** and **POPULAR**.
