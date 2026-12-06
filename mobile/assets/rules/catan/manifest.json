@@ -9,7 +9,7 @@
   "page": 3,
   "size": [
    222,
-   340
+   320
   ]
  },
  {
@@ -22,7 +22,7 @@
   "page": 3,
   "size": [
    222,
-   330
+   320
   ]
  },
  {
@@ -35,7 +35,7 @@
   "page": 3,
   "size": [
    229,
-   332
+   320
   ]
  },
  {
@@ -48,7 +48,7 @@
   "page": 3,
   "size": [
    227,
-   338
+   320
   ]
  },
  {
@@ -61,7 +61,7 @@
   "page": 3,
   "size": [
    227,
-   332
+   320
   ]
  },
  {
@@ -74,7 +74,7 @@
   "page": 3,
   "size": [
    228,
-   332
+   320
   ]
  },
  {
@@ -164,7 +164,7 @@
   },
   "page": 3,
   "size": [
-   225,
+   217,
    284
   ]
  },
@@ -281,7 +281,7 @@
   },
   "page": 3,
   "size": [
-   270,
+   250,
    233
   ]
  },
@@ -471,8 +471,8 @@
   "key": "harbor_2_1",
   "file": "harbor_2_1.webp",
   "what": {
-   "tr": "2:1 limanı (yün)",
-   "en": "2:1 harbor (wool)"
+   "tr": "2:1 limanı (odun)",
+   "en": "2:1 harbor (lumber)"
   },
   "page": 8,
   "size": [
@@ -497,8 +497,8 @@
   "key": "ex_harbor_2_1",
   "file": "ex_harbor_2_1.webp",
   "what": {
-   "tr": "2:1 liman ticareti: 2 yün = 1 kart",
-   "en": "2:1 harbor trade: 2 wool for 1 card"
+   "tr": "2:1 liman ticareti: 2 odun = 1 kart (örnekte demir)",
+   "en": "2:1 harbor trade: 2 lumber for 1 card (ore in the example)"
   },
   "page": 8,
   "size": [

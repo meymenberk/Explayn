@@ -15,10 +15,10 @@ MAX_W, PAD = 1200, 14
 # key, page, (x0, y0, x1, y1), tr, en  [, options]
 # options: trim=False keeps the box exactly; hexmask=True cuts a hex tile's rectangle corners.
 CARD_X = [(175, 405), (475, 700), (770, 1000), (1070, 1300), (1370, 1605), (1715, 1945)]
-HEX_X = [(124, 349), (354, 526), (518, 690), (682, 852), (842, 1014), (1002, 1172)]  # from frame band to frame band (bands at ~360, 522, 686, 846, 1008)
+HEX_X = [(132, 349), (354, 526), (518, 690), (682, 852), (842, 1014), (1002, 1172)]  # from frame band to frame band (bands at ~360, 522, 686, 846, 1008)
 ITEMS = [
     # resource cards (p3)
-    *[(k, 3, (x0, 2800, x1, 3140), tr, en) for (k, tr, en), (x0, x1) in zip([
+    *[(k, 3, (x0, 2810, x1, 3130), tr, en) for (k, tr, en), (x0, x1) in zip([
         ('res_brick', 'Tuğla kaynak kartı', 'Brick resource card'),
         ('res_lumber', 'Odun kaynak kartı', 'Lumber (wood) resource card'),
         ('res_wool', 'Yün kaynak kartı', 'Wool resource card'),
@@ -44,7 +44,7 @@ ITEMS = [
     ('number_tokens', 3, (480, 1525, 1845, 1705), '18 sayı pulu ve adetleri (2–12, 7 yok)', 'The 18 number tokens with counts (2–12, no 7)'),
     ('piece_road', 3, (1890, 1290, 2150, 1420), 'Yol figürü', 'Road piece'),
     ('piece_settlement', 3, (1870, 950, 2160, 1135), 'Köy figürü', 'Settlement piece'),
-    ('piece_city', 3, (1880, 560, 2150, 800), 'Şehir figürü', 'City piece'),
+    ('piece_city', 3, (1890, 560, 2140, 800), 'Şehir figürü', 'City piece'),
     ('piece_robber', 3, (1880, 1505, 2110, 1745), 'Hırsız figürü', 'Robber piece'),
     ('piece_dice', 3, (2150, 1560, 2450, 1730), 'İki zar', 'The two dice'),
     ('frame_pieces', 3, (120, 520, 1215, 1045), '6 kıyı parçası (limanlar üstüne basılı)', 'The 6 frame/sea pieces (harbors are printed on them)'),
@@ -58,9 +58,9 @@ ITEMS = [
     ('ex_trade_players', 7, (1700, 2560, 2220, 2958), 'Örnek: oyuncular arası ticaret', 'Example: trading with other players'),
     ('ex_bank_trade', 8, (1555, 310, 2360, 545), 'Kasa ile ticaret: 4 aynı kart = 1 kart', 'Bank trade: 4 of a kind for 1 card'),
     ('harbor_3_1', 8, (1680, 660, 2232, 972), '3:1 limanı', '3:1 harbor'),
-    ('harbor_2_1', 8, (1680, 1278, 2232, 1580), '2:1 limanı (yün)', '2:1 harbor (wool)'),
+    ('harbor_2_1', 8, (1680, 1278, 2232, 1580), '2:1 limanı (odun)', '2:1 harbor (lumber)'),
     ('ex_harbor_3_1', 8, (1675, 655, 2420, 1190), '3:1 liman ticareti: 3 aynı kart = 1 kart', '3:1 harbor trade: 3 of a kind for 1 card'),
-    ('ex_harbor_2_1', 8, (1675, 1270, 2420, 1805), '2:1 liman ticareti: 2 yün = 1 kart', '2:1 harbor trade: 2 wool for 1 card'),
+    ('ex_harbor_2_1', 8, (1675, 1270, 2420, 1805), '2:1 liman ticareti: 2 odun = 1 kart (örnekte demir)', '2:1 harbor trade: 2 lumber for 1 card (ore in the example)'),
     ('cost_road', 8, (1630, 2410, 2285, 2615), 'Yol maliyeti: Tuğla + Odun', 'Road cost: brick + lumber'),
     ('ex_edge_intersection', 8, (1570, 2680, 2375, 3200), 'Kenar ve kesişim noktası', 'Edge and intersection'),
     ('ex_road_placement', 9, (1480, 325, 2390, 815), 'Örnek: yol nereye yapılabilir', 'Example: where a road may be built'),
