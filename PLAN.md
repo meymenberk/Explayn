@@ -1,12 +1,28 @@
 # PLAN
 
 Checkpoint for the supervisor run. Resume from this file alone. Statuses: todo / doing / review / done.
-Supervisor: Claude Opus (pane w1:p1). Workers: `claude --model sonnet`, max 3 at once, each in its own worktree `../explayn-<task>` on branch `<task>`. QA: `agy` (never edits source).
+
+## Team
+
+| Pane | Agent | Role | Worktree / branch |
+|---|---|---|---|
+| w1:p1 | supervisor (Claude Opus) | assigns tasks, reviews reports, merges into main | ~/Desktop/Explayn (main) |
+| w1:pJ | worker-1 (`claude --model opus`) | worker | .worktrees/worker-1 / `worker-1` |
+| w1:pG | worker-2 (`claude --model opus`) | worker | .worktrees/worker-2 / `worker-2` |
+| w1:pH | worker-3 (`claude --model opus`) | worker | .worktrees/worker-3 / `worker-3` |
+| w1:pF | qa (`agy`, Antigravity CLI) | QA, never edits source | reads any worktree |
+| w1:pE | refactor (Claude, previous run) | holds P1, waiting on QA | .worktrees/refactor / `refactor` |
+
+Worktrees are inside the repo (`.worktrees/`, git-ignored) instead of `../explayn-worker-N`, because agy only reaches paths inside its workspace (found in the previous run).
+
+## Tasks
+
+Workers never edit the same file at the same time; ownership is the "Files owned" column. Owners of todo tasks are assigned when the user gives tasks.
 
 | # | Task | Owner | Status | Branch / worktree | Files owned |
 |---|---|---|---|---|---|
-| P1 | Split `mobile/App.js` into `mobile/src/` modules. Pure refactor, no visual or behaviour change. Update the App.js map in README. | worker `refactor` | doing | `refactor` / `../explayn-refactor` | `mobile/App.js`, `mobile/src/**`, README.md (map section) |
-| QA | Start agy QA pane and send it the brief | supervisor | todo | none | none |
+| P1 | Split `mobile/App.js` into `mobile/src/` modules. Pure refactor, no visual or behaviour change. Update the App.js map in README. | worker `refactor` (pane w1:pE) | review (commit 5a4abf0, sent to agy QA) | `refactor` / `../explayn-refactor` | `mobile/App.js`, `mobile/src/**`, README.md (map section) |
+| QA | agy QA agent `qa` (pane w1:pF), brief sent, READY | supervisor | done | none | none |
 | A | Game page: design proposal first, needs user OK, then build | worker `gamepage` | todo (after P1) | `gamepage` | `mobile/src/screens/GamePage.js` (+ README game-page section) |
 | B | Chat backend `/server` (Node, holds ANTHROPIC_API_KEY, cheapest model, mocked tests) | worker `chat` | todo (after P1) | `chat` | `server/**`, `mobile/src/api/askBot.js`, README chat section |
 | C | Real QR scanning with expo-camera (SDK 58), web keeps simulated fallback | worker `qr` | todo (after P1) | `qr` | `mobile/src/components/Scanner.js`, package.json/app.json (via `npx expo install`), README scanner section |
@@ -23,3 +39,5 @@ P1 → then A/B/C merged one at a time by the supervisor, each after agy PASS. R
 
 ## Log
 - 2026-12-06: supervisor started. Repo already on git (`main`, 2 commits), `.env` git-ignored.
+- 2026-12-06: P1 done by worker (5a4abf0): export clean, main menu matches preview.png. Sent to agy QA with click-through of modals/library/game page.
+- 2026-12-06: team re-set up per new brief: worker-1/2/3 (opus) + agy qa all confirmed. P1 QA was interrupted (agy exited); needs re-sending.
