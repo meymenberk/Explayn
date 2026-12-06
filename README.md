@@ -136,6 +136,16 @@ Which model is used for what (learned the hard way):
 3. Add it to `GAMES` with `w` (about 50–75) and `h = 3 * w`.
 4. Optionally add it to `SAVED` / `POPULAR`. It always appears in the full library.
 
+## Rulebook assets (Catan)
+
+Rules visuals come **only from the official rulebook PDF**, `mobile/assets/rules/catan/Catan.pdf` (Turkish, 12 pages, the single source of truth). Never generate rules visuals (cards, hexes, pieces, examples) with fal.ai; fal.ai is only for the app's own decorative art above.
+
+- `mobile/assets/rules/catan/<key>.webp`: 52 crops (resource/development cards, terrain hexes, number tokens, pieces, cost cards, special cards, harbors, and every example figure). Keys: `res_*`, `dev_*`, `hex_*`, `piece_*`, `cost_*`, `special_*`, `harbor_*`, `ex_*`.
+- `manifest.json`: `[{ key, file, what: { tr, en }, page, size }]`. `index.js`: `export const CATAN_IMG = { key: require('./key.webp'), ... }`. Use the images through `CATAN_IMG.<key>`.
+- Made by `mobile/scripts/crop-catan-rules.py`: renders each page at 300 dpi with PyMuPDF, crops fixed boxes, trims page background, max 1200 px wide, webp quality 85, then writes `manifest.json` and `index.js`. Hexes get a transparent hex mask (the tiles touch on the page). The beginner map (`ex_setup_map`) is stitched from pages 4 + 5. Run it from `mobile/` in a throwaway venv (`pip install pymupdf pillow numpy`; see the script header), never install these into the repo. After changing a box, look at every changed crop.
+- The PDF is a scan at about 150 dpi, so small items (cards ~225 px, hexes ~170 px wide) are soft; don't show them much larger than ~110 pt wide.
+- Crops keep the rulebook's cream page background (only hexes and the setup map are transparent).
+
 ## Game Master chat
 
 - UI: `src/components/GameMasterButton.js` + `Chat.js`. `Chat` takes a `game` prop (a `GAMES` id, e.g. `'catan'`, or `null`). With a game, the header and greeting name it; changing the game starts a new conversation (a reply still pending for the old game is dropped).
