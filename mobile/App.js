@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Modal, SafeAreaView, StyleSheet, Text, View } from 'react-native';
+import { Animated, Easing, Modal, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { useFonts, PressStart2P_400Regular } from '@expo-google-fonts/press-start-2p';
+import { SpecialElite_400Regular } from '@expo-google-fonts/special-elite';
 import Chat from './src/components/Chat';
 import GameMasterButton from './src/components/GameMasterButton';
 import PixelButton from './src/components/PixelButton';
@@ -12,7 +14,7 @@ import MainMenu from './src/screens/MainMenu';
 import { shared } from './src/styles';
 
 export default function App() {
-  const [fontsLoaded] = useFonts({ PressStart2P_400Regular });
+  const [fontsLoaded] = useFonts({ PressStart2P_400Regular, SpecialElite_400Regular });
   const [query, setQuery] = useState('');
   const [library, setLibrary] = useState(false);
   const [scanning, setScanning] = useState(false);
@@ -21,6 +23,8 @@ export default function App() {
   const [game, setGame] = useState(null); // open game page
   const nav = useRef(new Animated.Value(0)).current; // 0 = menu, 1 = game page
   const [chatting, setChatting] = useState(false);
+  const [section, setSection] = useState(null); // rulebook section the chat was opened from (null = general)
+  const ask = (sec = null) => { setSection(sec); setChatting(true); };
 
   // Demo scanner: pretend to read the box's QR code after a moment.
   useEffect(() => {
@@ -54,6 +58,7 @@ export default function App() {
   if (!fontsLoaded) return <View style={s.screen} />;
 
   return (
+    <SafeAreaProvider>
     <SafeAreaView style={s.screen}>
       <StatusBar style="light" />
       {/* Menu zooms into the shelf and fades while the game page rises in. */}
@@ -63,10 +68,12 @@ export default function App() {
       <MainMenu query={query} setQuery={setQuery} library={library} setLibrary={setLibrary} onScan={() => setScanning(true)} selected={selected} onShelfPress={onShelfPress} />
       </Animated.View>
 
-      {game && <GamePage id={game} nav={nav} onBack={goBack} />}
+      {game && <GamePage id={game} nav={nav} onBack={goBack} onAsk={ask} />}
       {/* Above both screens so the chat can be opened on the game page too. */}
-      <GameMasterButton onPress={() => setChatting(true)} />
-      <Chat visible={chatting} onClose={() => setChatting(false)} game={game} />
+      <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, game && { transform: [{ translateY: 12 }] }]}>
+        <GameMasterButton onPress={() => ask()} />
+      </View>
+      <Chat visible={chatting} onClose={() => setChatting(false)} game={game} section={section} />
 
       <Modal visible={scanning} transparent animationType="fade" onRequestClose={() => setScanning(false)}>
         <View style={s.overlay}>
@@ -80,11 +87,12 @@ export default function App() {
       </Modal>
 
     </SafeAreaView>
+    </SafeAreaProvider>
   );
 }
 
 const s = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: C.wall },
+  screen: { flex: 1, backgroundColor: C.wall, overflow: 'hidden' }, // the zoomed-out menu must not widen the page
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center', padding: 24 },
   sheet: { backgroundColor: C.panel, borderWidth: 4, borderColor: '#000', padding: 20, alignItems: 'center', gap: 14, width: '100%', maxWidth: 360, ...hard(8) },
 });
