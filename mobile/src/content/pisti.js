@@ -2,7 +2,7 @@
 // Written in our own words, not copied. Same shape as CATAN, except each section has `ref` (the pagat section name) instead of `pages`:
 // PISTI = { summary: [string], sections: [{ id, title, ref, blocks: [
 //   {type:'p',text} | {type:'example',title?,text,image?} | {type:'image',key,caption?} | {type:'list',items:[string]} ] }] }
-// Image keys: PISTI_IMG / mobile/assets/rules/pisti/index.js.
+// Image keys: the agreed PISTI_IMG keys. The art is being made by G7 (in progress); mobile/assets/rules/pisti/<key>.webp and index.js do not exist yet.
 // Pagat's standard game (4 players in partnerships, play goes anticlockwise) is the main rules; everything else is in `variants`.
 
 export const PISTI = {
@@ -40,10 +40,10 @@ export const PISTI = {
       title: 'Cut and Deal',
       ref: 'Cut and First Deal',
       blocks: [
-        { type: 'p', text: 'The dealer shuffles. The player on the dealer’s left cuts: they lift off part of the deck and look at the bottom card of that part, which will end up as the bottom card of the whole deck. If it is a jack, they keep looking at the next card until they reach one that is not a jack, and put that card at the bottom.' },
-        { type: 'p', text: 'The dealer completes the cut and deals the top 4 cards face down to the middle of the table. Then each player gets a packet of 4 cards, starting with the player on the dealer’s right and ending with the dealer.' },
-        { type: 'p', text: 'The rest of the deck is the stock. Put it face down to one side, with its bottom card (the non-jack the cutter chose) turned face up and tucked crosswise under the stock, so everyone can see it.' },
-        { type: 'p', text: 'The dealer turns the top card of the 4 middle cards face up; this starts the pile. If it is a jack, keep turning cards until a non-jack shows. If all four were jacks, deal again.' },
+        { type: 'p', text: 'Shuffling is the dealer’s job; cutting falls to the player on the dealer’s left. That player lifts the upper part of the deck and checks the card at its underside, since after the cut it becomes the deck’s last card. A jack may not stay there: they go on card by card until a non-jack turns up and leave that one at the bottom.' },
+        { type: 'p', text: 'Once the deck is put back together, the dealer places 4 cards face down in the centre, then hands 4 cards to each player in turn, beginning on the dealer’s right; the dealer is served last.' },
+        { type: 'p', text: 'The undealt cards form the stock, set face down at the side. Its last card, the non-jack picked during the cut, is turned face up and slid sideways under the stock where all players can see it.' },
+        { type: 'p', text: 'To open the pile, the dealer flips one of the 4 centre cards. A jack cannot open it, so further centre cards are flipped until a non-jack appears. Should all 4 be jacks, the cards are dealt again.' },
         { type: 'image', key: 'ex_deal', caption: '4 cards to each player, 4 to the middle with the top one face up' },
       ],
     },
@@ -83,7 +83,7 @@ export const PISTI = {
       title: 'Pişti',
       ref: 'Pişti',
       blocks: [
-        { type: 'p', text: 'If the pile is a single card and the next player takes it with a card of the same rank (not a jack), that is a pişti and their team scores 10 bonus points. The capturing card goes face up in the team’s captured cards, as a reminder when scoring.' },
+        { type: 'p', text: 'A pişti happens when the pile holds just one card and the next player wins it with a card of matching rank (a jack does not count for this). It earns that team 10 extra points. To remember it at scoring time, the winning card is kept face up among the team’s captured cards.' },
         { type: 'example', title: 'Example', text: 'Your opponent starts a new pile with a 4. You play a 4 and take it: pişti, 10 points.', image: 'ex_pisti' },
         { type: 'p', text: 'Double pişti: if the pile is a single jack and you take it with another jack, it scores 20 points.' },
         { type: 'image', key: 'ex_jack_pisti', caption: 'A jack on a lone jack: double pişti (20)' },
@@ -108,7 +108,6 @@ export const PISTI = {
             'Each pişti: 10 points (double pişti: 20)',
           ],
         },
-        { type: 'p', text: 'Pagat lists the 2 and the 10 without naming a suit. Since a hand is worth 16 points, only one 2 and one 10 score; agree before playing which ones they are.' },
         { type: 'image', key: 'card_ace', caption: 'Every ace is worth 1 point' },
         { type: 'p', text: 'Without piştis, a hand is worth 16 points in total. If both teams take exactly 26 cards, nobody gets the 3 points for most cards.' },
         { type: 'example', title: 'Example', text: 'Your team captured 30 cards, including 3 jacks, 2 aces and the 10, and made one pişti: 3 + 2 + 3 + 3 (most cards) + 10 = 21 points. The other team, with 22 cards, 1 jack, 2 aces and the 2, scores 1 + 2 + 2 = 5. Together that is the 16 card points plus the 10 for the pişti.', image: 'ex_scoring' },
@@ -120,7 +119,7 @@ export const PISTI = {
       ref: 'Scoring',
       blocks: [
         { type: 'p', text: 'Scores carry over from hand to hand, and the deal passes to the right after each hand.' },
-        { type: 'p', text: 'The first team with 151 or more points at the end of a hand wins. If both teams pass 151 in the same hand, the team with more points wins.' },
+        { type: 'p', text: 'At the end of any hand, a team on 151 points or more has won. Should both teams get there in the same hand, the higher total wins.' },
         { type: 'p', text: 'Traditionally the score is kept on paper with tally marks for each ten (five tens drawn as a closed "gate" make fifty) and the leftover units written underneath; any score sheet works.' },
       ],
     },
@@ -138,7 +137,7 @@ export const PISTI = {
             'If the player of the first card believes it, it counts as a pişti for 10 points and the hidden card is not shown.',
             'If they challenge and the card really matches, the pişti scores double: 20 points.',
             'If they challenge and it was a bluff, the challenger’s team scores 20 points, both cards stay on the table, and play goes on.',
-            'Bluffing on a lone jack: 20 points if believed, 40 if challenged and true.',
+            'Bluffing when the face-up card is a jack: you score 20 for a double pişti if believed; if not, the score is doubled to 40.',
           ],
         },
         { type: 'p', text: 'Jack on jack: Some rule descriptions do not mention the double pişti. Some players may score a jack taking a lone jack as an ordinary pişti (10), or not as a pişti at all.' },
