@@ -145,7 +145,7 @@ Rules visuals come **only from the official rulebook PDF**, `mobile/assets/rules
 - `manifest.json`: `[{ key, file, what: { tr, en }, page, size }]`. `index.js`: `export const CATAN_IMG = { key: require('./key.webp'), ... }`. Use the images through `CATAN_IMG.<key>`.
 - Made by `mobile/scripts/crop-catan-rules.py`: renders each page at 300 dpi with PyMuPDF, crops fixed boxes, trims page background, max 1200 px wide, webp quality 85, then writes `manifest.json` and `index.js`. Hexes get a transparent hex mask (the tiles touch on the page). The beginner map (`ex_setup_map`) is stitched from pages 4 + 5. Run it from `mobile/` in a throwaway venv (`pip install pymupdf pillow numpy`; see the script header), never install these into the repo. After changing a box, look at every changed crop.
 - The PDF is a scan at about 150 dpi, so small items (cards ~225 px, hexes ~170 px wide) are soft; don't show them much larger than ~110 pt wide.
-- Crops keep the rulebook's cream page background (only hexes and the setup map are transparent).
+- Transparent: hexes, the setup map and the `piece_*` cut-outs (page background and drop shadows removed, `cutout()` in the script). All other crops keep the rulebook's cream page background.
 
 ## Game Master chat
 
