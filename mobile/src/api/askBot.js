@@ -8,11 +8,14 @@ const MAX_PROMPT = 15000;
 const TIMEOUT_MS = 30000;
 const ERROR_REPLY = 'The Game Master is catching their breath. Please try again in a minute.';
 
+// The chat shows plain text, so markdown would appear as raw ** and #.
+const PLAIN = ' Write plain text only: no markdown, no asterisks, no # headings, no tables.';
+
 function systemPrompt(game) {
   const name = game && GAMES[game]?.name;
-  if (!name) return 'You are the Game Master, a friendly board-game rules helper. Answer questions about board game rules clearly and briefly (a few sentences). If you are not sure, say so.';
+  if (!name) return 'You are the Game Master, a friendly board-game rules helper. Answer questions about board game rules clearly and briefly (a few sentences). If you are not sure, say so.' + PLAIN;
   const rules = RULES[game];
-  return `You are the Game Master for the board game ${name}. Answer only questions about ${name}; politely decline anything else. Keep answers short (a few sentences).` +
+  return `You are the Game Master for the board game ${name}. Answer only questions about ${name}; politely decline anything else. Keep answers short (a few sentences).${PLAIN}` +
     (rules
       ? ` Base your answers on the rulebook below. If the rulebook does not cover the question, say so plainly and do not guess.\n\nRULEBOOK:\n${rules}`
       : ' No rulebook is attached, so answer from general knowledge and say when you are unsure.');
