@@ -99,7 +99,7 @@ const s = StyleSheet.create({
   cost: { borderWidth: 2, borderColor: INK, borderStyle: 'dashed', backgroundColor: 'rgba(160,110,50,0.08)', padding: 10, gap: 10 },
   costHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   costLabel: { fontFamily: TYPE, fontSize: 16, color: C.ink, backgroundColor: C.accent, borderWidth: 2, borderColor: '#000', paddingHorizontal: 8, paddingVertical: 6, overflow: 'hidden' },
-  piece: { width: 54, height: 32, mixBlendMode: 'multiply' }, // drops the rulebook's cream backdrop on parchment
+  piece: { width: 54, height: 32 },
   costEq: { fontFamily: F, fontSize: 14, color: INK },
   costCards: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8 },
   costGroup: { flexDirection: 'row', alignItems: 'center' },
