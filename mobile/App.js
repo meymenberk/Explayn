@@ -61,11 +61,11 @@ export default function App() {
         pointerEvents={game ? 'none' : 'auto'}
         style={{ flex: 1, opacity: nav.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }), transform: [{ scale: nav.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }] }}>
       <MainMenu query={query} setQuery={setQuery} library={library} setLibrary={setLibrary} onScan={() => setScanning(true)} selected={selected} onShelfPress={onShelfPress} />
-
-      <GameMasterButton onPress={() => setChatting(true)} />
       </Animated.View>
 
       {game && <GamePage id={game} nav={nav} onBack={goBack} />}
+      {/* Above both screens so the chat can be opened on the game page too. */}
+      <GameMasterButton onPress={() => setChatting(true)} />
       <Chat visible={chatting} onClose={() => setChatting(false)} game={game} />
 
       <Modal visible={scanning} transparent animationType="fade" onRequestClose={() => setScanning(false)}>

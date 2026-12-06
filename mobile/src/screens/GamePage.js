@@ -73,7 +73,7 @@ const s = StyleSheet.create({
   gamePage: { ...StyleSheet.absoluteFillObject, backgroundColor: C.wall, padding: 20, gap: 16 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
   title: { flex: 1, fontFamily: F, fontSize: 20, color: C.accent, textShadowColor: '#000', textShadowOffset: { width: 3, height: 3 }, textShadowRadius: 0 },
-  body: { gap: 18, paddingBottom: 40 },
+  body: { gap: 18, paddingBottom: 130 }, // room for the Game Master button
   card: { flexDirection: 'row', padding: 12, gap: 12, alignItems: 'center' },
   emblem: { width: 110, height: 110, borderWidth: 3, borderColor: '#000' },
   facts: { flex: 1, gap: 8 },
