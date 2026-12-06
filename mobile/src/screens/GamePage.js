@@ -15,8 +15,6 @@ function Video({ source }) {
   return <VideoView player={player} style={s.fill} nativeControls contentFit="contain" fullscreenOptions={{ enable: true }} />;
 }
 
-const pagesLabel = (p) => (p.length > 1 ? `pp. ${p[0]}–${p[p.length - 1]}` : `p. ${p[0]}`);
-
 // `id` is the GAMES key of the open game; `nav` is the 0..1 menu/page transition value.
 export default function GamePage({ id, nav, onBack, onAsk }) {
   const game = GAMES[id];
@@ -46,7 +44,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
           {info?.titlePlate
             ? <Image source={info.titlePlate} style={s.plate} accessibilityLabel={game.name} />
             : <Text style={[s.title, engraved]} numberOfLines={1}>{game.name}</Text>}
-          {rules && <Text style={[s.subtitle, engraved]}>RULEBOOK</Text>}
+          {rules && <Text style={[s.subtitle, engraved]}>{rules.subtitle}</Text>}
         </View>
         {rules ? <CarvedButton label="☰" onPress={() => jump('toc')} a11y="Contents" /> : <View style={{ width: 46 }} />}
       </Wood>
@@ -63,7 +61,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
                     <Fact label="PLAYERS" value={info.players} />
                     <Fact label="TIME" value={info.time} />
                     <Fact label="AGE" value={info.age} />
-                    <Fact label="DESIGN" value={`${info.designer}, ${info.year}`} />
+                    <Fact label="DESIGN" value={info.year ? `${info.designer}, ${info.year}` : info.designer} />
                   </View>
                 </Wood>
 
@@ -77,7 +75,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
                 {rules && (
                   <Sheet>
                     <Kicker>SUMMARY</Kicker>
-                    <Text style={s.h1}>{game.name[0] + game.name.slice(1).toLowerCase()} in one minute</Text>
+                    <Text style={s.h1}>{game.name[0] + game.name.slice(1).toLocaleLowerCase('tr')} in one minute</Text>
                     <Divider />
                     {rules.book.summary.map((t, i) => (
                       <View key={i} style={s.step}>
@@ -100,7 +98,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
                             style={({ pressed }) => [s.tocRow, pressed && s.tocPressed]}>
                             <Text style={s.tocNo}>{String(i + 1).padStart(2, '0')}</Text>
                             <Text style={s.tocTitle}>{sec.title}</Text>
-                            <Text style={s.tocPage}>{sec.pages[0]}</Text>
+                            <Text style={s.tocPage}>{sec.pages?.[0]}</Text>
                           </Pressable>
                         ))}
                       </Sheet>
@@ -108,7 +106,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
 
                     {rules.book.sections.map((sec, i) => (
                       <View key={sec.id} ref={mark(sec.id)}>
-                        <Sheet footer={`— Rulebook ${pagesLabel(sec.pages)} —`}>
+                        <Sheet footer={`— ${rules.source(sec)} —`}>
                           <Kicker>CHAPTER {i + 1}</Kicker>
                           <Text style={s.h1}>{sec.title}</Text>
                           <Divider />
@@ -143,7 +141,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
   );
 }
 
-const Fact = ({ label, value }) => (
+const Fact = ({ label, value }) => !value ? null : (
   <View style={s.fact}>
     <Text style={s.factLabel}>{label}</Text>
     <Text style={s.factValue}>{value}</Text>

@@ -89,10 +89,10 @@ Top to bottom:
 
 Opens when a box is tapped (or OPEN GAME in the scanner). `App.js` passes the open game's id (`GAMES` key, e.g. `'catan'`) to `GamePage` as `id`, and to `Chat` as `game`.
 
-Looks like reading the rulebook at a walnut desk. All labels are English; rule text comes from the content file as is.
+Looks like reading the rulebook at a walnut desk. All labels are English; rule text comes from the content file as is. The page is data-driven: everything game-specific comes from the `GAME_INFO` registry in `src/data/gameInfo.js` (Catan and Pişti so far).
 
-- **Header** (wood texture): ◀ and ☰ are carved 46 px recesses (Back, and jump to Contents); the middle is the carved title plate (`GAME_INFO.titlePlate`, else the name as engraved pixel text) with RULEBOOK under it.
-- **Reading well** between flat-wood side rails, scrolling, top to bottom: info card (PLAYERS / TIME / AGE / DESIGN), HOW TO PLAY video frame, then if `GAME_INFO[id].rules` exists: SUMMARY sheet (19 px text), CONTENTS sheet (48 px rows; a tap scrolls to that chapter, measured at tap time), one parchment sheet per `book.sections` entry (CHAPTER n, title, divider, blocks, ASK THE GAME MASTER button, "— Rulebook p. n —" footer).
+- **Header** (wood texture): ◀ and ☰ are carved 46 px recesses (Back, and jump to Contents); the middle is the carved title plate (`GAME_INFO.titlePlate`, else the name as engraved pixel text) with `rules.subtitle` under it (Catan: RULEBOOK; Pişti: RULES, it has no official rulebook).
+- **Reading well** between flat-wood side rails, scrolling, top to bottom: info card (PLAYERS / TIME / AGE / DESIGN; a field missing from `GAME_INFO` is not shown, DESIGN shows the year only if given), HOW TO PLAY video frame, then if `GAME_INFO[id].rules` exists: SUMMARY sheet (19 px text), CONTENTS sheet (48 px rows; a tap scrolls to that chapter, measured at tap time), one parchment sheet per `book.sections` entry (CHAPTER n, title, divider, blocks, ASK THE GAME MASTER button, footer from `rules.source(section)`: "— Rulebook p. n —" for sections with `pages`, "— Source: pagat.com · <ref> —" for sections with `ref`).
 - **Ask button** → `onAsk(section)` → `App` stores the section and opens `Chat` with `section`, so the Game Master answers about that chapter. The floating Game Master button opens the chat with no section.
 - **Base plank** (94 px) under the well holds the floating Game Master button (App lowers it 12 px on this page), so it never covers text.
 - Fonts: Press Start 2P for labels; Special Elite (typewriter) for everything on the parchment and the facts. Special Elite covers Turkish İ ı Ş ş Ğ ğ; **Press Start 2P has no `İ`**, so don't use it for Turkish text.
@@ -101,7 +101,9 @@ Looks like reading the rulebook at a walnut desk. All labels are English; rule t
 
 **Adding a video:** put the file in `mobile/assets/videos/` (e.g. `catan.mp4`) and set the game's `video` in `src/data/gameInfo.js` to `require('../../assets/videos/catan.mp4')` (a `https://...` URL string also works). With `video: null` the frame shows "VIDEO COMING SOON"; with a source it plays with native controls (`expo-video` `VideoView`, works on web too).
 
-**Adding game info:** add an entry to `GAME_INFO` with the same key as in `GAMES`. For a rulebook, add `rules: { book, images }` (content in `src/content/<game>.js`, crops in `assets/rules/<game>/`) and optionally a carved `titlePlate` (Ideogram job like `title-catan`).
+**Adding a game page:** add an entry to `GAME_INFO` with the same key as in `GAMES`: info fields, `video`, optional carved `titlePlate` (Ideogram job like `title-catan`), and for rules `rules: { book, images, subtitle, source }` (content in `src/content/<game>.js`, art in `assets/rules/<game>/`; `source` is `bookPages` or `webRef('<site>')`). Missing image keys are skipped, so content can go live before its art.
+
+**Pişti status:** info card (PLAYERS 2–4 per pagat.com, DESIGN Traditional; TIME and AGE left out until someone gives a source) and the carved plate are live. The `rules` line is ready as a comment in `gameInfo.js`; switch it on once `src/content/pisti.js` is on main (art: `PISTI_IMG` from `assets/rules/pisti/index.js` when it lands). The chat's `sectionText` (`src/data/rules/index.js`) still assumes `pages`, so it must handle `ref` first.
 
 ## Design rules
 
@@ -133,6 +135,7 @@ Which model is used for what (learned the hard way):
 | `logo.webp`, `qr.webp`, `bot.webp` | Recraft v3 pixel art | Good text + pixel style. The logo needs the brand `colors` palette passed, otherwise it comes out on white or off-theme. |
 | Game page `wood.png` (walnut planks) | Ideogram v2 3:1 + `negative_prompt` (purple, blue, metal, straps, frame, perspective…) | **Use Ideogram for textures.** Recraft pixel_art wood came back 3 times with purple shading, sky, perspective or metal straps; FLUX wood looks photographic next to pixel art. |
 | Game page `title-catan.png` (CATAN carved into wood) | Ideogram v2 3:1 + `FLAT` | Text carved into wood, spelling correct first try. |
+| Game page `title-pisti.png` (pişti carved into wood) | Ideogram v2 3:1 + `FLAT`, mixed case spelled P-i-ş-t-i | Capital PİŞTİ failed twice (Ş drawn like `$`, dots drawn as breves/rings). The mixed-case prompt gave a correct all-lowercase "pişti"; used as is. |
 | Game page `parchment.jpg` | FLUX schnell | Cheap, no text. Shown at 40 % opacity so the sheet stays clean. |
 
 Also rejected while designing the game page (don't retry the same way): Recraft ornamental divider (came out as a wood frieze on blue) and Recraft signboard banner (grey background); Recraft carved icon buttons (wrong arrow direction, isometric). Dividers and the carved ◀/☰ buttons are drawn in code instead.

@@ -25,6 +25,7 @@ const group = (items) => items.reduce((out, key) => {
 
 const CARD_W = 48, CARD_H = 69, FAN = 13; // resource cards are 222×320
 function Cards({ k, n, images }) {
+  if (!images[k]) return null; // art not delivered yet
   return (
     <View style={{ width: CARD_W + (n - 1) * FAN, height: CARD_H + (n - 1) * 3 }}>
       {Array.from({ length: n }, (_, i) => (

@@ -46,6 +46,8 @@ const jobs = {
   // Header + rails: one carved-walnut look.
   wood: ['ideogram', 'Pixel art texture of dark walnut wood planks, several long horizontal planks stacked top to bottom, detailed wood grain, a few small dark knots, thin dark seams between planks, worn lighter scratches on the plank edges, warm brown tones only, flat straight-on view, the wood fills the entire image edge to edge, no text', { negative_prompt: 'purple, blue, metal, nails, straps, frame, border, perspective, 3d, shadow, background, text' }],
   'title-catan': ['ideogram', 'Pixel art of the word "CATAN" deeply carved into a dark walnut wooden plank, letters recessed and dark inside with a light beveled edge catching light from the top left, visible wood grain and small knots, flat straight-on front view, the plank fills the entire image edge to edge, the only text is CATAN, no other text', FLAT],
+  // Turkish İ/Ş are hard for Ideogram: capital PİŞTİ came out with a $-like Ş or breve marks; mixed case spelled out works (it rendered all lowercase "pişti").
+  'title-pisti': ['ideogram', 'Pixel art of the Turkish word Pişti deeply carved into a dark walnut wooden plank, the word is written in mixed case exactly as P-i-ş-t-i with a capital P and lowercase i ş t i, the ş is a plain lowercase s with a small cedilla hook under it and no vertical line through it, letters recessed and dark inside with a light beveled edge catching light from the top left, visible wood grain, flat straight-on front view, the plank fills the entire image edge to edge, the only text is Pişti, no other text', FLAT],
 };
 
 const call = (model, prompt, extra) =>
