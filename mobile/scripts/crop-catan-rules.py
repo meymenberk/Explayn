@@ -7,13 +7,13 @@
 import json
 import numpy as np
 import pymupdf
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 DIR = 'assets/rules/catan'
 MAX_W, PAD = 1200, 14
 
 # key, page, (x0, y0, x1, y1), tr, en  [, options]
-# options: trim=False keeps the box exactly; hexmask=True cuts a hex tile's rectangle corners.
+# options: hexmask=True cuts a hex tile's rectangle corners; cutout=True makes the page background transparent.
 CARD_X = [(175, 405), (475, 700), (770, 1000), (1070, 1300), (1370, 1605), (1715, 1945)]
 HEX_X = [(132, 349), (354, 526), (518, 690), (682, 852), (842, 1014), (1002, 1172)]  # from frame band to frame band (bands at ~360, 522, 686, 846, 1008)
 ITEMS = [
@@ -42,11 +42,11 @@ ITEMS = [
         ('hex_mountains', 'Dağ arazisi (Demir üretir)', 'Mountains hex (produces ore)'),
         ('hex_desert', 'Çöl (kaynak üretmez)', 'Desert hex (produces nothing)')], HEX_X)],
     ('number_tokens', 3, (480, 1525, 1845, 1705), '18 sayı pulu ve adetleri (2–12, 7 yok)', 'The 18 number tokens with counts (2–12, no 7)'),
-    ('piece_road', 3, (1890, 1290, 2150, 1420), 'Yol figürü', 'Road piece'),
-    ('piece_settlement', 3, (1870, 950, 2160, 1135), 'Köy figürü', 'Settlement piece'),
-    ('piece_city', 3, (1890, 560, 2140, 800), 'Şehir figürü', 'City piece'),
-    ('piece_robber', 3, (1880, 1505, 2110, 1745), 'Hırsız figürü', 'Robber piece'),
-    ('piece_dice', 3, (2150, 1560, 2450, 1730), 'İki zar', 'The two dice'),
+    ('piece_road', 3, (1890, 1290, 2150, 1420), 'Yol figürü', 'Road piece', {'cutout': True, 'sat_max': 0.2}),
+    ('piece_settlement', 3, (1870, 950, 2160, 1135), 'Köy figürü', 'Settlement piece', {'cutout': True, 'sat_max': 0.2}),
+    ('piece_city', 3, (1890, 560, 2140, 800), 'Şehir figürü', 'City piece', {'cutout': True, 'sat_max': 0.2}),
+    ('piece_robber', 3, (1880, 1505, 2110, 1790), 'Hırsız figürü', 'Robber piece', {'cutout': True}),
+    ('piece_dice', 3, (2150, 1560, 2450, 1730), 'İki zar', 'The two dice', {'cutout': True, 'sat_max': 0.2}),
     ('frame_pieces', 3, (120, 520, 1215, 1045), '6 kıyı parçası (limanlar üstüne basılı)', 'The 6 frame/sea pieces (harbors are printed on them)'),
     ('cost_card', 3, (215, 1810, 600, 2215), 'Yapı Maliyeti Kartı', 'Building cost card'),
     ('special_longest_road', 3, (780, 1815, 1125, 2205), 'En Uzun Yol özel puan kartı (2 ZP)', 'Longest Road special card (2 VP)'),
@@ -99,6 +99,59 @@ def hexmask(im):
     ImageDraw.Draw(m).polygon([(w / 2, 9 + i), (w - i, 59 + i), (w - i, 218 - i), (w / 2, 274 - i), (i, 218 - i), (i, 59 + i)], fill=255)
     out = im.convert('RGBA'); out.putalpha(m); return out
 
+def blur(x, r):
+    # box blur of a 2D float array (radius r), via cumulative sums
+    k = 2 * r + 1; p = np.pad(x, r, mode='edge')
+    c = p.cumsum(0); c = np.vstack([c[k - 1:k], c[k:] - c[:-k]])
+    c = c.cumsum(1); c = np.hstack([c[:, k - 1:k], c[:, k:] - c[:, :-k]])
+    return c / (k * k)
+
+def border_reach(soft):
+    # pixels of `soft` connected to the image border (grown by repeated dilation)
+    reach = np.zeros_like(soft); reach[0] = reach[-1] = True; reach[:, 0] = reach[:, -1] = True; reach &= soft
+    while True:
+        g = reach.copy()
+        g[1:] |= reach[:-1]; g[:-1] |= reach[1:]; g[:, 1:] |= reach[:, :-1]; g[:, :-1] |= reach[:, 1:]
+        g &= soft
+        if (g == reach).all(): return reach
+        reach = g
+
+def drop_specks(fg, keep=0.02):
+    # keep only connected blobs of at least `keep` x the largest blob (JPEG noise leaves tiny islands)
+    lab = np.zeros(fg.shape, int); sizes = [0]; h, w = fg.shape
+    for y0, x0 in zip(*np.nonzero(fg)):
+        if lab[y0, x0]: continue
+        n = len(sizes); lab[y0, x0] = n; stack = [(y0, x0)]; c = 0
+        while stack:
+            y, x = stack.pop(); c += 1
+            for yy, xx in ((y + 1, x), (y - 1, x), (y, x + 1), (y, x - 1)):
+                if 0 <= yy < h and 0 <= xx < w and fg[yy, xx] and not lab[yy, xx]:
+                    lab[yy, xx] = n; stack.append((yy, xx))
+        sizes.append(c)
+    sizes = np.array(sizes); return (sizes >= keep * sizes.max())[lab] & fg
+
+def cutout(im, sat_max=None, tint_max=0.06, dist_max=25):
+    # Make the page background transparent, drop shadows included, with no cream halo.
+    # Paper and its shadows share one cream tint (only brightness differs); the pieces don't (red, grey, yellow).
+    # The scan is JPEG-noisy, so tint and colour distance are smoothed before deciding.
+    # Grey robber: only background connected to the crop border goes (its light parts stay).
+    # Coloured pieces (sat_max): every low-saturation pixel goes too, i.e. grey shadows and enclosed gaps.
+    # The mask is cleaned, pulled in 1 px (drops the cream fringe), then feathered.
+    a = np.asarray(im.convert('RGB')).astype(float)
+    bg = np.median(np.concatenate([a[0], a[-1], a[:, 0], a[:, -1]]), 0)
+    tint = lambda c: np.stack([(c[..., 0] - c[..., 1]), (c[..., 1] - c[..., 2])], -1) / np.maximum(c[..., :1], 1)
+    t = blur(np.sqrt(((tint(a) - tint(bg)) ** 2).sum(-1)), 2)
+    d = blur(np.sqrt(((a - bg) ** 2).sum(-1)), 1)
+    soft = (t < tint_max) | (d < dist_max)
+    if sat_max:
+        gone = soft | (blur((a.max(-1) - a.min(-1)) / np.maximum(a.max(-1), 1), 1) < sat_max)
+    else:
+        gone = border_reach(soft)
+    m = Image.fromarray(((~gone) * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(7 if sat_max else 5))
+    m = Image.fromarray(drop_specks(np.asarray(m) > 127).astype(np.uint8) * 255)
+    m = m.filter(ImageFilter.MinFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+    out = im.convert('RGBA'); out.putalpha(m); return out
+
 def setup_map():
     # beginner map spans pages 4 (right half) and 5 (left half); page 5's column 0 = page 4's column 2482 (measured)
     a, b = page(4).crop((900, 330, 2482, 3125)), page(5).crop((0, 330, 1640, 3125))
@@ -118,6 +171,7 @@ for it in ITEMS:
     key, pg, box, tr, en = it[:5]; opt = it[5] if len(it) > 5 else {}
     im = page(pg).crop(box)
     im = hexmask(im) if opt.get('hexmask') else trim(im)
+    if opt.get('cutout'): im = cutout(im, sat_max=opt.get('sat_max'))
     w, h = save(key, im)
     manifest.append({'key': key, 'file': f'{key}.webp', 'what': {'tr': tr, 'en': en}, 'page': pg, 'size': [w, h]})
 w, h = save('ex_setup_map', setup_map())
