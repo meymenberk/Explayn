@@ -8,7 +8,7 @@ A mobile app that explains board games. Scan the QR code on a game's box (or pic
 
 | Area | State |
 |---|---|
-| Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI). |
+| Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI), **+ ADD NEW GAME** (demo-only: opens the camera, the photo is discarded). |
 | Game page | Catan done as a rulebook: carved wood header, info card, video area (placeholder), summary, contents with jump, every chapter of `src/content/catan.js` on parchment with card-image cost rows and a per-chapter Ask button. Other games show COMING SOON. See [Game page](#game-page). |
 | Rule videos | Not started. |
 | Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebooks for Catan and Pişti, built from `src/content/catan.js` / `pisti.js` (see [Game Master chat](#game-master-chat)). |
@@ -79,6 +79,7 @@ Top to bottom:
 3. **SCAN A BOX** panel → opens the scanner modal. Demo: a green line sweeps for 2 s, then "FOUND: CATAN" → OPEN GAME goes straight to the game page.
 4. **Bookcase** with two shelves: **SAVED** and **POPULAR**.
 5. **▦ FULL LIBRARY** button → swaps the menu for one big bookcase of all games, `PER_SHELF` per row. ◀ BACK returns.
+   Below it, **+ ADD NEW GAME** (`src/components/AddGameButton.js`): **demo only**. It asks for camera permission and opens the camera (`expo-image-picker` `launchCameraAsync`; on web the browser's camera/file picker). The photo is ignored: nothing is saved, uploaded or added to the library. If permission is denied it shows a short message under the button. Config plugin `expo-image-picker` with a `cameraPermission` text is in `app.json`.
 6. **Game Master** button: round pulsing portrait fixed at the bottom right, labelled GAME MASTER. Opens a chat pop-up above it. Tapping outside closes it.
 
 **Tapping a box (single tap):** the box is pulled half out of the shelf (grows 12 %, lifts, gold frame) for `PULL_MS` (450 ms), then the game page opens. Taps during that time are ignored. There is **no** second tap.
