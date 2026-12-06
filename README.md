@@ -9,7 +9,7 @@ A mobile app that explains board games. Scan the QR code on a game's box (or pic
 | Area | State |
 |---|---|
 | Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI), **+ ADD NEW GAME** (demo-only page with a photo placeholder, TITLE and DETAILS; nothing works or is saved). |
-| Game page | Catan done as a rulebook: carved wood header, info card, video area (placeholder), summary, contents with jump, every chapter of `src/content/catan.js` on parchment with card-image cost rows and a per-chapter Ask button. Other games show COMING SOON. See [Game page](#game-page). |
+| Game page | Catan done as a rulebook: carved wood header, info card, video area (placeholder), summary, contents with jump, every chapter of `src/content/catan.js` on parchment with card-image cost rows and a per-chapter Ask button. Pişti has the full rules too; the other 7 games (chess, monopoly, uno, risk, ticket, okey, tavla) have a short page (info card, overview, fal.ai scene, key facts). See [Game page](#game-page). |
 | Rule videos | Catan and Pişti have a how-to-play video (`mobile/assets/videos/`, H.264 1080p, set via `video` in `src/data/gameInfo.js`). Other games: none yet. |
 | Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebooks for Catan and Pişti, built from `src/content/catan.js` / `pisti.js` (see [Game Master chat](#game-master-chat)). |
 | Real QR scanning (camera) | Not started. The scanner is simulated and always "finds" Catan. |
@@ -100,6 +100,7 @@ Looks like reading the rulebook at a walnut desk. All labels are English; rule t
 - Fonts: Press Start 2P for labels; Special Elite (typewriter) for everything on the parchment and the facts. Special Elite covers Turkish İ ı Ş ş Ğ ğ; **Press Start 2P has no `İ`**, so don't use it for Turkish text.
 - Mobile checks used: 390×844, 360×780, 320×640 phone emulation (Playwright with `isMobile`); touch targets ≥ 44 px, body ≥ 15 px, no horizontal scroll.
 - No `GAME_INFO` entry: COMING SOON panel.
+- **Short page** (`overview: { text, facts, scene }` instead of `rules`): info card, an OVERVIEW sheet (3–4 sentences, the scene image, KEY FACTS bullets), no video panel, no chapters, no per-chapter Ask; the engraved-text header and the floating Game Master stay. The scenes are `assets/images/scene-<game>.webp` (Recraft pixel art, jobs `scene-*` in `scripts/gen-images.mjs`; the 10-call budget for this batch is spent: monopoly, uno and risk were regenerated once; uno came out purple-tinted but usable). Only widely known box facts are listed; TIME/AGE are left out when not certain.
 
 **Adding a video:** put the file in `mobile/assets/videos/` (e.g. `catan.mp4`) and set the game's `video` in `src/data/gameInfo.js` to `require('../../assets/videos/catan.mp4')` (a `https://...` URL string also works). With `video: null` the frame shows "VIDEO COMING SOON"; with a source it plays with native controls (`expo-video` `VideoView`, works on web too).
 

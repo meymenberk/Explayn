@@ -43,7 +43,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
         <View style={s.titleBox}>
           {info?.titlePlate
             ? <Image source={info.titlePlate} style={s.plate} accessibilityLabel={game.name} />
-            : <Text style={[s.title, engraved]} numberOfLines={1}>{game.name}</Text>}
+            : <Text style={[s.title, engraved, game.name.length > 10 && { fontSize: 12 }]} numberOfLines={1}>{game.name}</Text>}
           {rules && <Text style={[s.subtitle, engraved]}>{rules.subtitle}</Text>}
         </View>
         {rules ? <CarvedButton label="☰" onPress={() => jump('toc')} a11y="Contents" /> : <View style={{ width: 46 }} />}
@@ -65,12 +65,26 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
                   </View>
                 </Wood>
 
-                <View style={s.panel}>
-                  <Text style={s.panelHead}>HOW TO PLAY</Text>
-                  <View style={s.video}>
-                    {info.video ? <Video source={info.video} /> : <Text style={s.soon}>VIDEO{'\n'}COMING SOON</Text>}
+                {(info.video || rules) && (
+                  <View style={s.panel}>
+                    <Text style={s.panelHead}>HOW TO PLAY</Text>
+                    <View style={s.video}>
+                      {info.video ? <Video source={info.video} /> : <Text style={s.soon}>VIDEO{'\n'}COMING SOON</Text>}
+                    </View>
                   </View>
-                </View>
+                )}
+
+                {info.overview && (
+                  <Sheet>
+                    <Kicker>OVERVIEW</Kicker>
+                    <Text style={s.h1}>About the game</Text>
+                    <Divider />
+                    <Block b={{ type: 'p', text: info.overview.text }} images={{}} />
+                    <Block b={{ type: 'image', key: 'scene' }} images={{ scene: info.overview.scene }} />
+                    <Kicker>KEY FACTS</Kicker>
+                    <Block b={{ type: 'list', items: info.overview.facts }} images={{}} />
+                  </Sheet>
+                )}
 
                 {rules && (
                   <Sheet>

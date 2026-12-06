@@ -11,6 +11,7 @@ const SPINE = (title, look) =>
 // Ideogram renders exactly 3:1, matching the 3:1 spines on the shelf, so nothing important gets cropped.
 const SPINE3 = (title, look) =>
   `Flat 2D pixel art graphic label, perfectly straight-on orthographic view, no perspective, no 3D, the rectangle fills 100% of the image edge to edge with no background visible, ornate pixel frame border along the edges like a vintage board game box, ${look}, the only text is the title "${title}" in large chunky letters in a central panel, no other text`;
+const SCENE = 'seen from a three-quarter angle above the table, wide scene, detailed 16-bit pixel art, realistic proportions, muted natural colors, warm lamp light, dark brown wood table, crisp pixels, no text, no letters, no logos';
 const FLAT = { negative_prompt: '3d box, perspective, isometric, shadow, background, white background, depth' };
 
 // name -> [model, prompt, size]. flux = square emblems, recraft = anything with lettering.
@@ -36,6 +37,14 @@ const jobs = {
   'spine-ticket': ['ideogram', SPINE3('TICKET TO RIDE', 'one single cream panel holding the three words TICKET TO RIDE in red slab serif letters on one line, small dark green steam locomotive drawing at the left end, deep blue frame with brass rivets'), FLAT],
   'spine-okey': ['recraft', SPINE('OKEY', 'polished wood with a row of cream tiles showing red, yellow, blue and black numbers, title in bold cream letters')],
   'spine-tavla': ['recraft', SPINE('TAVLA', 'dark walnut wood with mother-of-pearl inlay pattern, title in gold letters')],
+  // Short game pages (games without a rulebook): one wide scene of the game being played, shown under the overview.
+  'scene-chess': ['recraft', `two players at a wooden table in a chess game in progress, carved wooden pieces on a checkered board, one hand about to move a knight, ${SCENE}`],
+  'scene-monopoly': ['recraft', `top-down view of a property trading board game on a dark wooden table: a square board with colored property strips around the edges, a few small green houses and red hotels, neat stacks of colorful play money, two white dice and small metal tokens, ${SCENE}`],
+  'scene-uno': ['recraft', `top-down view of a card game on a dark wooden table: a hand fanning red, yellow, green and blue number cards in the foreground, a face-down draw pile and a face-up discard pile in the center, ${SCENE}`],
+  'scene-risk': ['recraft', `top-down view of a world conquest strategy board game on a dark wooden table: a colorful world map board with many small red, blue and green army figures, two red dice, hands moving a figure, ${SCENE}`],
+  'scene-ticket': ['recraft', `players around a wooden table with a railway board game, a map board with small colored plastic train cars along routes, train cards fanned in hands, ${SCENE}`],
+  'scene-okey': ['recraft', `four players at a table playing okey, each with a wooden rack of colorful numbered tiles in red, yellow, blue and black, a pile of tiles in the middle, a small glass of tea, ${SCENE}`],
+  'scene-tavla': ['recraft', `two players at a wooden table playing backgammon, an open board with white and dark checkers on inlaid triangles, two dice, a hand moving a checker, ${SCENE}`],
   // UI art
   qr: ['recraft', 'Pixel art icon of a smartphone scanning a QR code with a green scan beam, crisp pixels, dark brown background, no text', { image_size: 'square_hd' }],
   bot: ['recraft', 'Pixel art portrait of a wise old game master with a beard holding an open rulebook, warm candle light, crisp pixels, dark brown background, no text', { image_size: 'square_hd' }],
