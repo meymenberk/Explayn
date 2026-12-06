@@ -8,7 +8,7 @@ A mobile app that explains board games. Scan the QR code on a game's box (or pic
 
 | Area | State |
 |---|---|
-| Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI), **+ ADD NEW GAME** (demo-only: opens the camera, the photo is discarded). |
+| Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI), **+ ADD NEW GAME** (demo-only: camera, then an Add Game page with the photo, TITLE and DETAILS; SAVE saves nothing). |
 | Game page | Catan done as a rulebook: carved wood header, info card, video area (placeholder), summary, contents with jump, every chapter of `src/content/catan.js` on parchment with card-image cost rows and a per-chapter Ask button. Other games show COMING SOON. See [Game page](#game-page). |
 | Rule videos | Catan and Pişti have a how-to-play video (`mobile/assets/videos/`, H.264 1080p, set via `video` in `src/data/gameInfo.js`). Other games: none yet. |
 | Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebooks for Catan and Pişti, built from `src/content/catan.js` / `pisti.js` (see [Game Master chat](#game-master-chat)). |
@@ -63,6 +63,7 @@ Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the brow
 | `src/screens/MainMenu.js` | Scrolling menu: logo, search, scan panel, SAVED/POPULAR shelves, library button; shows `Library` when the library is open. |
 | `src/screens/Library.js` | Full-library bookcase (`PER_SHELF` per row). |
 | `src/screens/GamePage.js` | Game page for the open game (`id` prop), see [Game page](#game-page). Rise-in animation. |
+| `src/screens/AddGamePage.js` | Demo-only "ADD NEW GAME" page (photo, TITLE, DETAILS, SAVE does nothing); reuses `Wood`, `Sheet`, `PixelButton`. |
 | `src/data/gameInfo.js` | `GAME_INFO`: per-game page data keyed by `GAMES` id (players, time, age, designer, year, `video`, `rules: { book, images }`, `titlePlate`). |
 | `src/components/rules/Wood.js` | `Wood` (walnut texture; `faint` = flat wood with a hint of grain), `CarvedButton` (46 px recess), `engraved` text style, `TYPE` (Special Elite). |
 | `src/components/rules/Parchment.js` | `Sheet` (one parchment page + optional page footer), `Divider`, `Kicker`, ink colours `INK`/`SEPIA`. |
@@ -79,7 +80,7 @@ Top to bottom:
 3. **SCAN A BOX** panel → opens the scanner modal. Demo: a green line sweeps for 2 s, then "FOUND: CATAN" → OPEN GAME goes straight to the game page.
 4. **Bookcase** with two shelves: **SAVED** and **POPULAR**.
 5. **▦ FULL LIBRARY** button → swaps the menu for one big bookcase of all games, `PER_SHELF` per row. ◀ BACK returns.
-   Below it, **+ ADD NEW GAME** (`src/components/AddGameButton.js`): **demo only**. It asks for camera permission and opens the camera (`expo-image-picker` `launchCameraAsync`; on web the browser's camera/file picker). The photo is ignored: nothing is saved, uploaded or added to the library. If permission is denied it shows a short message under the button. Config plugin `expo-image-picker` with a `cameraPermission` text is in `app.json`.
+   Below it, **+ ADD NEW GAME** (`src/components/AddGameButton.js`): **demo only, nothing is saved or uploaded**. It asks for camera permission and opens the camera (`expo-image-picker` `launchCameraAsync`; on web the browser's camera/file picker). If the user cancels, they stay on the menu. After a photo, App.js (`photo` state, same `nav` transition as the game page) shows `src/screens/AddGamePage.js`: wood header with ◀ (back to the menu), the photo at the top of a parchment sheet, a TITLE input, a multiline DETAILS input and a SAVE button that only shows "Demo only: nothing was saved." The page scrolls inside a `KeyboardAvoidingView` so the keyboard does not cover the inputs, and the Game Master button is hidden on it. If permission is denied, a short message shows under the button. Config plugin `expo-image-picker` with a `cameraPermission` text is in `app.json`.
 6. **Game Master** button: round pulsing portrait fixed at the bottom right, labelled GAME MASTER. Opens a chat pop-up above it. Tapping outside closes it.
 
 **Tapping a box (single tap):** the box is pulled half out of the shelf (grows 12 %, lifts, gold frame) for `PULL_MS` (450 ms), then the game page opens. Taps during that time are ignored. There is **no** second tap.

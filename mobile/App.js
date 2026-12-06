@@ -9,6 +9,7 @@ import GameMasterButton from './src/components/GameMasterButton';
 import PixelButton from './src/components/PixelButton';
 import Scanner from './src/components/Scanner';
 import { C, GAMES, PULL_MS, hard } from './src/constants/data';
+import AddGamePage from './src/screens/AddGamePage';
 import GamePage from './src/screens/GamePage';
 import MainMenu from './src/screens/MainMenu';
 import { shared } from './src/styles';
@@ -21,7 +22,8 @@ export default function App() {
   const [found, setFound] = useState(null);
   const [selected, setSelected] = useState(null); // "shelf:game" of the box pulled out
   const [game, setGame] = useState(null); // open game page
-  const nav = useRef(new Animated.Value(0)).current; // 0 = menu, 1 = game page
+  const [photo, setPhoto] = useState(null); // uri of the photo for the demo Add Game page (null = page closed)
+  const nav = useRef(new Animated.Value(0)).current; // 0 = menu, 1 = game page or Add Game page
   const [chatting, setChatting] = useState(false);
   const [section, setSection] = useState(null); // rulebook section the chat was opened from (null = general)
   const ask = (sec = null) => { setSection(sec); setChatting(true); };
@@ -38,10 +40,15 @@ export default function App() {
     setGame(id);
     Animated.timing(nav, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
   };
+  const openAdd = (uri) => {
+    setPhoto(uri);
+    Animated.timing(nav, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
+  };
   const goBack = () =>
     Animated.timing(nav, { toValue: 0, duration: 380, easing: Easing.in(Easing.cubic), useNativeDriver: true }).start(() => {
       setGame(null);
       setSelected(null);
+      setPhoto(null);
     });
   // One tap: the box is pulled out of the shelf, then the game page opens.
   const opening = useRef(false);
@@ -65,16 +72,19 @@ export default function App() {
       <View style={s.stage}>
       {/* Menu zooms into the shelf and fades while the game page rises in. */}
       <Animated.View
-        pointerEvents={game ? 'none' : 'auto'}
+        pointerEvents={game || photo ? 'none' : 'auto'}
         style={{ flex: 1, opacity: nav.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }), transform: [{ scale: nav.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }] }}>
-      <MainMenu query={query} setQuery={setQuery} library={library} setLibrary={setLibrary} onScan={() => setScanning(true)} selected={selected} onShelfPress={onShelfPress} />
+      <MainMenu query={query} setQuery={setQuery} library={library} setLibrary={setLibrary} onScan={() => setScanning(true)} onAddPhoto={openAdd} selected={selected} onShelfPress={onShelfPress} />
       </Animated.View>
 
       {game && <GamePage id={game} nav={nav} onBack={goBack} onAsk={ask} />}
-      {/* Above both screens so the chat can be opened on the game page too. */}
-      <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, game && { transform: [{ translateY: 12 }] }]}>
-        <GameMasterButton onPress={() => ask()} />
-      </View>
+      {photo && <AddGamePage nav={nav} photo={photo} onBack={goBack} />}
+      {/* Above both screens so the chat can be opened on the game page too. Hidden on the Add Game page: it would cover the inputs. */}
+      {!photo && (
+        <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, game && { transform: [{ translateY: 12 }] }]}>
+          <GameMasterButton onPress={() => ask()} />
+        </View>
+      )}
       </View>
       <Chat visible={chatting} onClose={() => setChatting(false)} game={game} section={section} />
 
