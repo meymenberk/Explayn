@@ -28,7 +28,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
   const nodes = useRef({}); // section id -> view
   // Measured at tap time: onLayout y goes stale on web when images above finish loading.
   const jump = (key) => nodes.current[key]?.measureInWindow((_, y) => well.current?.measureInWindow((__, wy) =>
-    scroll.current?.scrollTo({ y: Math.max(0, y - wy + top.current - 8), animated: true })));
+    scroll.current?.scrollTo({ y: Math.max(0, y - wy + top.current - 8), animated: false }))); // instant: web smooth-scroll over long chapters took ~2.5 s
   const mark = (key) => (v) => { nodes.current[key] = v; };
 
   return (
@@ -118,7 +118,7 @@ export default function GamePage({ id, nav, onBack, onAsk }) {
                             <Image source={img.bot} style={s.askAvatar} />
                             <View style={{ flex: 1 }}>
                               <Text style={s.askText}>ASK THE GAME MASTER</Text>
-                              <Text style={s.askSub} numberOfLines={1}>about “{sec.title}”</Text>
+                              <Text style={s.askSub}>about “{sec.title}”</Text>
                             </View>
                           </Pressable>
                         </Sheet>
@@ -162,7 +162,7 @@ const s = StyleSheet.create({
   frame: { flex: 1, paddingHorizontal: 8 },
   well: { flex: 1, backgroundColor: C.wall, borderWidth: 3, borderTopWidth: 0, borderColor: '#000' },
   base: { height: FAB_SPACE, paddingLeft: 10, paddingRight: 110, justifyContent: 'center', borderTopWidth: 2, borderTopColor: C.wood },
-  baseText: { fontFamily: TYPE, fontSize: 14, lineHeight: 19 },
+  baseText: { fontFamily: TYPE, fontSize: 15, lineHeight: 20 },
   body: { gap: 18, padding: 12, paddingBottom: 24 },
   card: { flexDirection: 'row', padding: 12, gap: 12, alignItems: 'center', borderWidth: 3, borderColor: '#000', ...hard(6) },
   emblem: { width: 96, height: 96, borderWidth: 3, borderColor: '#000' },

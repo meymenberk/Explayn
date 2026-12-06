@@ -44,7 +44,7 @@ const s = StyleSheet.create({
   // Two inset borders fake the browned edge of old paper.
   aged: { ...StyleSheet.absoluteFillObject, borderWidth: 3, borderColor: 'rgba(140,90,40,0.22)' },
   inner: { paddingHorizontal: 18, paddingTop: 18, paddingBottom: 14, gap: 14 },
-  footer: { fontFamily: TYPE, fontSize: 13, color: SEPIA, textAlign: 'center', paddingBottom: 12 },
+  footer: { fontFamily: TYPE, fontSize: 15, color: SEPIA, textAlign: 'center', paddingBottom: 12 },
   divider: { flexDirection: 'row', alignItems: 'center', gap: 6, marginVertical: 2 },
   rule: { flex: 1, height: 2, backgroundColor: INK },
   dot: { width: 4, height: 4, backgroundColor: INK },

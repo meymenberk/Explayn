@@ -13,6 +13,9 @@ function Pic({ source, style }) {
   );
 }
 
+// Card-shaped results (e.g. dev_back) get a card slot instead of the flat piece slot.
+const isPortrait = (src) => { const m = Image.resolveAssetSource?.(src) ?? src; return m?.height > m?.width; };
+
 // ['grain','grain','ore'] -> [{ key: 'grain', n: 2 }, { key: 'ore', n: 1 }]
 const group = (items) => items.reduce((out, key) => {
   const last = out[out.length - 1];
@@ -65,7 +68,7 @@ export default function Block({ b, images }) {
         <View style={s.cost} accessible accessibilityLabel={`${b.label}: ${b.items.join(', ')}`}>
           <View style={s.costHead}>
             <Text style={s.costLabel}>{b.label.toUpperCase()}</Text>
-            {b.result && images[b.result] ? <Image source={images[b.result]} style={s.piece} resizeMode="contain" /> : null}
+            {b.result && images[b.result] ? <Image source={images[b.result]} style={isPortrait(images[b.result]) ? s.resultCard : s.piece} resizeMode="contain" /> : null}
             <Text style={s.costEq}>=</Text>
           </View>
           <View style={s.costCards}>
@@ -94,12 +97,13 @@ const s = StyleSheet.create({
   tag: { position: 'absolute', top: -12, left: 10, backgroundColor: C.accent, borderWidth: 2, borderColor: '#000', paddingHorizontal: 8, paddingVertical: 4 },
   tagText: { fontFamily: TYPE, fontSize: 15, color: C.ink },
   exampleImg: { borderWidth: 2, borderColor: INK },
-  portrait: { maxWidth: 170, alignSelf: 'center' },
+  portrait: { maxWidth: 110, alignSelf: 'center' }, // ~225 px crops: wider gets blurry on 3x screens
   framed: { borderWidth: 3, borderColor: INK },
   cost: { borderWidth: 2, borderColor: INK, borderStyle: 'dashed', backgroundColor: 'rgba(160,110,50,0.08)', padding: 10, gap: 10 },
-  costHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  costLabel: { fontFamily: TYPE, fontSize: 16, color: C.ink, backgroundColor: C.accent, borderWidth: 2, borderColor: '#000', paddingHorizontal: 8, paddingVertical: 6, overflow: 'hidden' },
+  costHead: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10 }, // long labels push the result to a new line instead of breaking mid-word
+  costLabel: { flexShrink: 0, maxWidth: '100%', fontFamily: TYPE, fontSize: 16, color: C.ink, backgroundColor: C.accent, borderWidth: 2, borderColor: '#000', paddingHorizontal: 8, paddingVertical: 6, overflow: 'hidden' },
   piece: { width: 54, height: 32 },
+  resultCard: { width: CARD_W, height: CARD_H, borderWidth: 2, borderColor: '#000', borderRadius: 3 }, // a card as the result (development card)
   costEq: { fontFamily: F, fontSize: 14, color: INK },
   costCards: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8 },
   costGroup: { flexDirection: 'row', alignItems: 'center' },
