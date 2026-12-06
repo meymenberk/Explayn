@@ -63,3 +63,4 @@ P1 → then A/B/C merged one at a time by the supervisor, each after agy PASS. R
 - 2026-12-06: G3 proposal v2 ready (wood texture Ideogram, carved CATAN plate Ideogram, Special Elite typewriter font). fal: 13 generations total, 3 used (parchment.jpg FLUX, wood.png Ideogram, title-catan.png Ideogram), 10 rejected+deleted. Full log in worker-3 proposal-v2.md. Waiting for user OK. G1 merged (QA PASS after 1 fix round). G2 in QA.
 - 2026-12-06: G2 QA PASS (rules accuracy vs all 12 PDF pages), merged. G3 v3 (simpler textures) shown to user.
 - 2026-12-06: user approved v3 + changes: ALL ENGLISH (content too), bigger summary text, video right after info card. G2b: worker-2 translates content to EN. G1b: worker-1 transparent piece crops. G3: worker-3 full build on main.
+- 2026-12-06: G2b (EN content) QA PASS merged. G1b transparent pieces: robber FAIL -> hand-traced fix, checked by supervisor, merged. main = ba412fb.
