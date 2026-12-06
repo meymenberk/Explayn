@@ -1,7 +1,7 @@
 import { CATAN } from '../../content/catan';
 
 // Turkish names for the image keys used in cost blocks.
-const NAMES = { res_brick: 'Tuğla', res_wood: 'Odun', res_wool: 'Yün', res_grain: 'Buğday', res_ore: 'Demir' };
+const NAMES = { res_brick: 'Tuğla', res_lumber: 'Odun', res_wool: 'Yün', res_grain: 'Buğday', res_ore: 'Demir' };
 
 // One content section as plain text for the AI, with its PDF page refs. Images carry no rule text and are skipped.
 export function sectionText(s) {

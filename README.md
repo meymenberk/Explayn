@@ -166,7 +166,7 @@ Rules visuals come **only from the official rulebook PDF**, `mobile/assets/rules
 - **`mobile/src/content/catan.js`** exports `CATAN`, in Turkish, **rewritten in our own words** (never copied text, copyright), structured like the booklet. Both the game page UI and the chat use it.
 - Shape (contract with the UI, ask the supervisor before changing it): `CATAN = { summary: [string], sections: [{ id, title, pages: [n], blocks: [...] }] }`, blocks: `{type:'p',text}`, `{type:'example',title?,text,image?}` (the booklet's "Örnek" boxes), `{type:'image',key,caption?}`, `{type:'cost',label,items:[key],result?:key}` (every building cost), `{type:'list',items:[string]}`.
 - `pages` are PDF page numbers (same as the printed numbers). Sections: `goal` (2), `contents` (3), `setup` (4–5, steps 1–8), `turn` (6), `production` (6–7, incl. 7/hand limit/robber), `trade` (7–8), `building` (8–10), `dev_cards` (10–11), `special` (9, 11: Longest Road, Largest Army), `end` (11), `advanced_setup` (12).
-- Image keys (`res_*`, `dev_*`, `piece_*`, `ex_*`, …) refer to `CATAN_IMG` in `mobile/assets/rules/catan/index.js`.
+- Image keys (`res_*`, `dev_*`, `piece_*`, `special_*`, `cost_*`, `ex_*`, …) must exist in `mobile/assets/rules/catan/manifest.json` / `CATAN_IMG` (`index.js`); check this after every content change.
 - To change a rule, check the PDF page first, edit `content/catan.js`; the chat picks it up automatically.
 
 ## Verifying changes

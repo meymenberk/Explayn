@@ -4,7 +4,7 @@
 // CATAN = { summary: [string], sections: [{ id, title, pages: [n], blocks: [
 //   {type:'p',text} | {type:'example',title?,text,image?} | {type:'image',key,caption?} |
 //   {type:'cost',label,items:[key],result?:key} | {type:'list',items:[string]} ] }] }
-// Görsel anahtarları geçici (CATAN_IMG ile eşleştirilecek).
+// Görsel anahtarları: CATAN_IMG / mobile/assets/rules/catan/manifest.json.
 
 export const CATAN = {
   summary: [
@@ -30,7 +30,6 @@ export const CATAN = {
       title: 'Kutu İçeriği',
       pages: [3],
       blocks: [
-        { type: 'image', key: 'box_contents', caption: 'Kutudan çıkan her şey' },
         {
           type: 'list',
           items: [
@@ -45,6 +44,9 @@ export const CATAN = {
             '2 kart kabı ve 4 figür kutusu (ilk oyundan önce kutuları numara sırasıyla birleştirin)',
           ],
         },
+        { type: 'image', key: 'frame_pieces', caption: '6 kıyı parçası' },
+        { type: 'image', key: 'number_tokens', caption: '18 sayı pulu' },
+        { type: 'image', key: 'cost_card', caption: 'Yapı Maliyeti kartı' },
       ],
     },
     {
@@ -53,17 +55,17 @@ export const CATAN = {
       pages: [4, 5],
       blocks: [
         { type: 'p', text: 'İlk oyununuzda kitapta çizilen hazır başlangıç haritasını kullanmanız önerilir.' },
-        { type: 'image', key: 'map_first_game', caption: 'İlk oyun haritası' },
+        { type: 'image', key: 'ex_setup_map', caption: 'İlk oyun haritası' },
         { type: 'p', text: '1. Kıyılar: Kıyı parçalarını, kenarlarındaki aynı numaralar yan yana gelecek şekilde birleştirin.' },
         { type: 'p', text: '2. Arazi altıgenleri: Arazileri haritadaki gibi dizin. Çöl dışındaki beş arazi birer kaynak üretir: Taş Ocağı → Tuğla, Orman → Odun, Mera → Yün, Tarla → Buğday, Dağ → Demir. Çöl hiçbir şey üretmez.' },
+        { type: 'image', key: 'ex_terrain_resources', caption: 'Araziler ve ürettikleri kaynaklar' },
         { type: 'p', text: '3. Sayı pulları: Pulları haritadaki gibi arazilerin üstüne koyun. Çöle pul konmaz.' },
         { type: 'p', text: '4. Hırsız: Hırsız figürü Çöl’de başlar.' },
         { type: 'p', text: '5. Oyuncu parçaları: Herkes bir renk seçer ve o rengin 2 köyünü ve 2 yolunu haritada gösterilen yerlere koyar. Kalan 3 köy, 4 şehir ve 13 yol önünüzde durur. 3 kişi oynarken beyaz parçalar kutuya döner.' },
         { type: 'p', text: '6. Geri kalanlar: Kaynak kartlarını türlerine göre ayırıp yüzü açık olarak kart kabına koyun. Gelişim kartlarını karıştırıp kabın son boş bölmesine yüzü kapalı koyun. Herkes bir Yapı Maliyeti kartı alır. En Uzun Yol ve En Güçlü Ordu kartlarını haritanın yanına, zarları herkesin uzanabileceği bir yere koyun.' },
         { type: 'p', text: '7. Başlangıç kaynakları: Her oyuncu, beyaz yıldızlı köyünün değdiği her araziden o arazinin kaynağından 1 kart alır. Bu kartlar ilk elinizdir; elinizi oyun boyunca gizli tutarsınız.' },
-        { type: 'example', title: 'Örnek', text: 'Mavinin yıldızlı köyü Taş Ocağı, Dağ ve Tarla’ya değiyor. Mavi oyuna 1 Tuğla, 1 Demir ve 1 Buğday ile başlar.', image: 'ex_start_resources' },
+        { type: 'example', title: 'Örnek', text: 'Mavinin yıldızlı köyü Taş Ocağı, Dağ ve Tarla’ya değiyor. Mavi oyuna 1 Tuğla, 1 Demir ve 1 Buğday ile başlar.' },
         { type: 'p', text: '8. Kim başlar: Herkes iki zar atar, en yüksek atan başlar. Sıra saat yönünde ilerler.' },
-        { type: 'image', key: 'edge_intersection', caption: 'Kenar (yol yeri), kesişim (köy yeri), liman ve sayı pulu' },
       ],
     },
     {
@@ -93,7 +95,7 @@ export const CATAN = {
         { type: 'example', title: 'Örnek', text: 'Zar toplamı 4: Turuncunun 4’lü Ormana değen 2 köyü var, 2 Odun alır; kırmızının bir köyü var, 1 Odun alır. 8 gelseydi yalnızca kırmızı 1 Buğday alırdı. Kırmızının köyü şehir olsaydı her iki durumda da 2 kart alırdı.', image: 'ex_production' },
         { type: 'p', text: '7 geldiyse: Kimse kaynak almaz. Onun yerine sırayla:' },
         { type: 'p', text: 'El sınırı: Herkes elindeki Kaynak Kartlarını sayar. 7’den fazla kartı olan, kartlarının yarısını kendisi seçip kart kabına geri koyar; yarım sayı aşağı yuvarlanır (9 kartı olan 4 kart atar).' },
-        { type: 'image', key: 'hand_limit', caption: '7’den fazla kart: yarısı geri döner' },
+        { type: 'image', key: 'ex_hand_limit', caption: '7’den fazla kart: yarısı geri döner' },
         { type: 'p', text: 'Hırsız: Zarı atan oyuncu Hırsızı başka bir arazi altıgenine taşımak zorundadır; Hırsız oradaki sayı pulunu kapatır. Sonra o araziye köyü veya şehri değen bir oyuncunun elinden rastgele 1 Kaynak Kartı çekip kendi eline alır.' },
         { type: 'example', title: 'Örnek', text: 'Mavi 7 attı ve Hırsızı bir Ormana koydu. Bu Ormana turuncunun bir köyü, kırmızının bir şehri değiyor. Mavi ikisinden birini seçip onun elinden 1 kart çeker.', image: 'ex_robber' },
         { type: 'p', text: 'Dikkat: Hırsızın üstünde durduğu arazinin sayısı gelirse o arazi üretmez; ona değen köy ve şehirlerin sahipleri o kaynağı alamaz.' },
@@ -108,14 +110,14 @@ export const CATAN = {
         { type: 'p', text: 'Ticaret ve İnşaat aşamasında ticaret ve inşaatı istediğiniz sırayla, istediğiniz kadar yaparsınız; başka bir şey yapmak istemeyince turunuzu bitirirsiniz. Sıra sizdeyken Kaynak Kartlarınızla dilediğiniz kadar takas yapabilirsiniz. Üç çeşit ticaret vardır:' },
         { type: 'p', text: 'Oyuncularla: Neye ihtiyacınız olduğunu ve karşılığında ne verebileceğinizi söyleyin; diğerleri de kendi tekliflerini yapabilir. Anlaştığınız oyuncuyla kartları değişirsiniz.' },
         { type: 'p', text: 'Dikkat: Diğer oyuncular yalnızca sırası olan oyuncuyla ticaret yapabilir, kendi aralarında yapamazlar.' },
-        { type: 'example', title: 'Örnek', text: 'Sıra mavide ve 1 Buğday istiyor. Turuncu, 1 Yün karşılığında 1 Buğday verebileceğini söylüyor. Mavi kabul eder, kartlar değişilir.', image: 'ex_trade' },
+        { type: 'example', title: 'Örnek', text: 'Sıra mavide ve 1 Buğday istiyor. Turuncu, 1 Yün karşılığında 1 Buğday verebileceğini söylüyor. Mavi kabul eder, kartlar değişilir.', image: 'ex_trade_players' },
         { type: 'p', text: 'Kasayla (4:1): Aynı türden 4 kaynak kartını kart kabına verip kaptan istediğiniz 1 kaynağı alırsınız.' },
-        { type: 'image', key: 'trade_bank', caption: '4 Odun → 1 Demir' },
+        { type: 'image', key: 'ex_bank_trade', caption: '4 Odun → 1 Demir' },
         { type: 'p', text: 'Limanla: Bir limana değen köyünüz veya şehriniz varsa kasayla daha iyi oranla takas yaparsınız.' },
         { type: 'p', text: '3:1 limanı: Aynı türden 3 kart verip istediğiniz 1 kaynağı alırsınız (kasadan 1 kart daha ucuz).' },
-        { type: 'image', key: 'harbor_3_1', caption: '3 Odun → 1 Demir' },
+        { type: 'image', key: 'ex_harbor_3_1', caption: '3 Odun → 1 Demir' },
         { type: 'p', text: '2:1 limanı: Limanda resmi olan kaynaktan 2 kart verip istediğiniz 1 kaynağı alırsınız.' },
-        { type: 'image', key: 'harbor_2_1', caption: 'Odun limanı: 2 Odun → 1 Demir' },
+        { type: 'image', key: 'ex_harbor_2_1', caption: 'Odun limanı: 2 Odun → 1 Demir' },
       ],
     },
     {
@@ -124,19 +126,20 @@ export const CATAN = {
       pages: [8, 9, 10],
       blocks: [
         { type: 'p', text: 'Sıranızda yapı kurarak hem üretiminizi hem puanınızı artırırsınız. Maliyeti kart kabına ödeyip yapıyı haritada uygun bir yere koyarsınız. Sıra sizdeyken istediğiniz kadar inşa edebilirsiniz.' },
-        { type: 'cost', label: 'Yol', items: ['res_brick', 'res_wood'], result: 'piece_road' },
+        { type: 'cost', label: 'Yol', items: ['res_brick', 'res_lumber'], result: 'piece_road' },
         { type: 'p', text: 'Yollar yalnızca kenarlara kurulur. Kenar, iki arazi arasındaki ya da bir araziyle kıyı arasındaki çizgidir; her kenarda en fazla 1 yol olur. Kenarlar kesişimlerde başlar ve biter; kesişim altıgenlerin birleştiği köşedir (adanın içinde 3, kıyıda 2 araziye değer).' },
+        { type: 'image', key: 'ex_edge_intersection', caption: 'Kenar ve kesişim' },
         { type: 'p', text: 'Yeni yol, kendi yollarınızdan birine ya da kendi köyünüzün veya şehrinizin bulunduğu bir kesişime bağlanmalıdır. Bir kesişimde başka oyuncunun köyü veya şehri varsa, o noktanın öbür yanındaki yolunuz bağlantı sayılmaz.' },
-        { type: 'example', title: 'Örnek', text: 'Mavi yeşille işaretli kenarlara yol kurabilir; çarpı olan kenarlara kuramaz.', image: 'ex_road' },
-        { type: 'cost', label: 'Köy', items: ['res_brick', 'res_wood', 'res_wool', 'res_grain'], result: 'piece_settlement' },
+        { type: 'example', title: 'Örnek', text: 'Mavi yeşille işaretli kenarlara yol kurabilir; çarpı olan kenarlara kuramaz.', image: 'ex_road_placement' },
+        { type: 'cost', label: 'Köy', items: ['res_brick', 'res_lumber', 'res_wool', 'res_grain'], result: 'piece_settlement' },
         { type: 'p', text: 'Köy yalnızca kendi yolunuzun ulaştığı bir kesişime kurulur ve asgari uzaklık kuralına uymalıdır.' },
         { type: 'p', text: 'Asgari uzaklık kuralı: Köyü kuracağınız kesişime komşu olan üç kesişimin hiçbirinde, sizinki dahil, köy veya şehir olamaz.' },
-        { type: 'example', title: 'Örnek', text: 'Kırmızı yalnızca yeşil işaretli kesişime köy kurabilir; çarpılı kesişimler uzaklık kuralı yüzünden yasaktır.', image: 'ex_distance' },
+        { type: 'example', title: 'Örnek', text: 'Kırmızı yalnızca yeşil işaretli kesişime köy kurabilir; çarpılı kesişimler uzaklık kuralı yüzünden yasaktır.', image: 'ex_distance_rule' },
         { type: 'p', text: 'Her köyünüz üretimde kaynak getirir; başlangıç köylerinden hiçbir farkı yoktur. Köy 1 Zafer Puanıdır.' },
         { type: 'cost', label: 'Şehir', items: ['res_grain', 'res_grain', 'res_ore', 'res_ore', 'res_ore'], result: 'piece_city' },
         { type: 'p', text: 'Şehir yalnızca var olan bir köyü geliştirerek kurulur: köy figürünü kaldırıp yerine şehir koyarsınız. Kaldırılan köy önünüze döner, sonra yeniden kullanılabilir.' },
         { type: 'p', text: 'Şehir köyün iki katı üretir: zar sayısı şehrinize değen araziye gelirse 2 kart alırsınız. Şehir 2 Zafer Puanıdır.' },
-        { type: 'image', key: 'ex_city', caption: 'Köy şehre dönüşür, köy figürü oyuncuya geri döner' },
+        { type: 'image', key: 'ex_city_upgrade', caption: 'Köy şehre dönüşür, köy figürü oyuncuya geri döner' },
         { type: 'cost', label: 'Gelişim Kartı', items: ['res_wool', 'res_grain', 'res_ore'], result: 'dev_back' },
         { type: 'p', text: 'Ticaret ve İnşaat aşamasında istediğiniz zaman ve istediğiniz kadar Gelişim Kartı alabilirsiniz. Maliyeti ödeyip desteden 1 kartı kapalı çekersiniz. Kartı istediğiniz zaman kendiniz görebilirsiniz ama oynayana kadar rakiplerden gizli tutarsınız.' },
       ],
@@ -158,7 +161,9 @@ export const CATAN = {
             'İcat: Kart kabından istediğiniz 2 kaynak kartını alırsınız.',
           ],
         },
-        { type: 'image', key: 'dev_progress', caption: 'Monopol, Yol Yapımı, İcat' },
+        { type: 'image', key: 'dev_monopoly', caption: 'Monopol' },
+        { type: 'image', key: 'dev_road_building', caption: 'Yol Yapımı' },
+        { type: 'image', key: 'dev_invention', caption: 'İcat' },
         { type: 'p', text: 'Zafer Puanı (5 kart): Her biri 1 puandır ve oyun boyunca gizli kalır. Yalnızca kendi turunuzda, toplamınız 10 veya daha fazla olduğunda açarsınız. Aynı turda birden fazla açabilirsiniz; satın aldığınız tur bile açabilirsiniz.' },
         { type: 'image', key: 'dev_vp', caption: 'Zafer Puanı kartı' },
       ],
@@ -168,10 +173,10 @@ export const CATAN = {
       title: 'En Uzun Yol ve En Güçlü Ordu',
       pages: [9, 11],
       blocks: [
-        { type: 'image', key: 'card_longest_road', caption: 'En Uzun Yol' },
+        { type: 'image', key: 'special_longest_road', caption: 'En Uzun Yol' },
         { type: 'p', text: 'En Uzun Yol (2 puan): Birbirine bağlı en az 5 yollu kesintisiz bir hat kuran ilk oyuncu bu kartı alır. Hat, başka oyuncunun köyü veya şehriyle bölünmemiş olmalı; ana hattan ayrılan yan dallar sayılmaz. Bir başkası daha uzun bir yol kurduğu anda kart hemen ona geçer.' },
         { type: 'example', title: 'Örnek', text: 'Kırmızının yan dallar sayılmadan 6 yollu kesintisiz bir hattı var, kartı o alır. Turuncunun 7 yolu olsa da araya kırmızının köyü girdiği için hattı 3 ve 4’lük iki parçaya bölünmüş; en uzun yolu 4 sayılır.', image: 'ex_longest_road' },
-        { type: 'image', key: 'card_largest_army', caption: 'En Güçlü Ordu' },
+        { type: 'image', key: 'special_largest_army', caption: 'En Güçlü Ordu' },
         { type: 'p', text: 'En Güçlü Ordu (2 puan): Önünde 3 açık Şövalye kartı olan ilk oyuncu bu kartı alır. Başka bir oyuncu kart sahibinden daha fazla açık Şövalyeye sahip olduğu anda kart ona geçer.' },
       ],
     },
@@ -182,7 +187,8 @@ export const CATAN = {
       blocks: [
         { type: 'p', text: 'Kendi turunuzda 10 veya daha fazla Zafer Puanına ulaştığınız anda oyun biter ve siz kazanırsınız.' },
         { type: 'p', text: 'Puanlar: köy 1, şehir 2, Zafer Puanı kartı 1, En Uzun Yol 2, En Güçlü Ordu 2.' },
-        { type: 'example', title: 'Örnek', text: 'Mavi 10 puana ulaşıp kazanıyor: 2 şehir (4), 3 köy (3), En Uzun Yol (2) ve 1 Zafer Puanı kartı (1). Kırmızı 1 şehir, 4 köy ve En Güçlü Ordu ile 8 puanda; turuncu 2 şehir ve 4 köyle 8 puanda; beyaz 1 şehir, 3 köy ve 1 Zafer Puanı kartıyla 6 puanda kalıyor.', image: 'ex_game_end' },
+        { type: 'example', title: 'Örnek', text: 'Mavi 10 puana ulaşıp kazanıyor: 2 şehir (4), 3 köy (3), En Uzun Yol (2) ve 1 Zafer Puanı kartı (1). Kırmızı 1 şehir, 4 köy ve En Güçlü Ordu ile 8 puanda; turuncu 2 şehir ve 4 köyle 8 puanda; beyaz 1 şehir, 3 köy ve 1 Zafer Puanı kartıyla 6 puanda kalıyor.', image: 'ex_final_board' },
+        { type: 'image', key: 'ex_final_scores', caption: 'Örnek puan tablosu' },
       ],
     },
     {
@@ -200,7 +206,7 @@ export const CATAN = {
             '4. Hırsızı Çöl’e koyun.',
           ],
         },
-        { type: 'image', key: 'map_variable', caption: 'Sayı pullarının diziliş yönü' },
+        { type: 'image', key: 'ex_token_order', caption: 'Sayı pullarının diziliş yönü' },
         { type: 'p', text: 'Yerleşim aşaması: Bu kurulumda başlangıç yapılarınızın yerini kendiniz seçersiniz. Zar atıp ilk oyuncuyu belirleyin.' },
         { type: 'p', text: '1. tur: Saat yönünde herkes istediği bir kesişime 1 köy ve o köye bitişik 1 yol koyar. Asgari uzaklık kuralı (sayfa 9) burada da geçerlidir.' },
         { type: 'p', text: '2. tur: En son köyü koyan oyuncu başlar; bu kez saat yönünün tersine herkes ikinci köyünü ve ona bitişik yolunu koyar. Sıra 1-2-3-4-4-3-2-1 şeklindedir.' },
