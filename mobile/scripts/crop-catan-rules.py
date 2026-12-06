@@ -16,6 +16,12 @@ MAX_W, PAD = 1200, 14
 # options: hexmask=True cuts a hex tile's rectangle corners; cutout=True makes the page background transparent.
 CARD_X = [(175, 405), (475, 700), (770, 1000), (1070, 1300), (1370, 1605), (1715, 1945)]
 HEX_X = [(132, 349), (354, 526), (518, 690), (682, 852), (842, 1014), (1002, 1172)]  # from frame band to frame band (bands at ~360, 522, 686, 846, 1008)
+# Robber outline traced by hand in its box coords: grey like its shadow, so colour alone cuts its pale highlights.
+ROBBER = [(108, 19), (118, 22), (128, 28), (132, 40), (130, 55), (135, 72), (145, 80), (152, 90), (160, 105), (166, 112),
+          (172, 111), (178, 104), (190, 101), (199, 106), (200, 118), (196, 128), (192, 140), (191, 160), (198, 172),
+          (200, 180), (196, 190), (188, 200), (186, 215), (183, 226), (180, 237), (178, 248), (170, 252), (140, 252),
+          (100, 251), (60, 253), (46, 252), (41, 246), (40, 232), (33, 220), (28, 190), (24, 150), (28, 135), (32, 120),
+          (38, 103), (46, 98), (48, 85), (50, 70), (54, 58), (66, 51), (78, 54), (88, 64), (92, 48), (93, 30), (100, 21)]
 ITEMS = [
     # resource cards (p3)
     *[(k, 3, (x0, 2810, x1, 3130), tr, en) for (k, tr, en), (x0, x1) in zip([
@@ -45,7 +51,7 @@ ITEMS = [
     ('piece_road', 3, (1890, 1290, 2150, 1420), 'Yol figürü', 'Road piece', {'cutout': True, 'sat_max': 0.2}),
     ('piece_settlement', 3, (1870, 950, 2160, 1135), 'Köy figürü', 'Settlement piece', {'cutout': True, 'sat_max': 0.2}),
     ('piece_city', 3, (1890, 560, 2140, 800), 'Şehir figürü', 'City piece', {'cutout': True, 'sat_max': 0.2}),
-    ('piece_robber', 3, (1880, 1505, 2110, 1790), 'Hırsız figürü', 'Robber piece', {'cutout': True}),
+    ('piece_robber', 3, (1880, 1505, 2110, 1790), 'Hırsız figürü', 'Robber piece', {'cutout': True, 'tint_max': 0.03, 'poly': ROBBER}),
     ('piece_dice', 3, (2150, 1560, 2450, 1730), 'İki zar', 'The two dice', {'cutout': True, 'sat_max': 0.2}),
     ('frame_pieces', 3, (120, 520, 1215, 1045), '6 kıyı parçası (limanlar üstüne basılı)', 'The 6 frame/sea pieces (harbors are printed on them)'),
     ('cost_card', 3, (215, 1810, 600, 2215), 'Yapı Maliyeti Kartı', 'Building cost card'),
@@ -130,7 +136,7 @@ def drop_specks(fg, keep=0.02):
         sizes.append(c)
     sizes = np.array(sizes); return (sizes >= keep * sizes.max())[lab] & fg
 
-def cutout(im, sat_max=None, tint_max=0.06, dist_max=25):
+def cutout(im, sat_max=None, tint_max=0.06, dist_max=25, poly=None):
     # Make the page background transparent, drop shadows included, with no cream halo.
     # Paper and its shadows share one cream tint (only brightness differs); the pieces don't (red, grey, yellow).
     # The scan is JPEG-noisy, so tint and colour distance are smoothed before deciding.
@@ -145,6 +151,10 @@ def cutout(im, sat_max=None, tint_max=0.06, dist_max=25):
     soft = (t < tint_max) | (d < dist_max)
     if sat_max:
         gone = soft | (blur((a.max(-1) - a.min(-1)) / np.maximum(a.max(-1), 1), 1) < sat_max)
+    elif poly:  # keep only what is inside the traced outline and not cream
+        inside = Image.new('L', im.size, 0); ImageDraw.Draw(inside).polygon(poly, fill=255)
+        inside = np.asarray(inside) > 0
+        gone = (t < tint_max) | ~inside
     else:
         gone = border_reach(soft)
     m = Image.fromarray(((~gone) * 255).astype(np.uint8)).filter(ImageFilter.MedianFilter(7 if sat_max else 5))
@@ -170,8 +180,10 @@ manifest = []
 for it in ITEMS:
     key, pg, box, tr, en = it[:5]; opt = it[5] if len(it) > 5 else {}
     im = page(pg).crop(box)
-    im = hexmask(im) if opt.get('hexmask') else trim(im)
-    if opt.get('cutout'): im = cutout(im, sat_max=opt.get('sat_max'))
+    if opt.get('poly'): im = cutout(im, tint_max=opt['tint_max'], poly=opt['poly']); im = im.crop(im.getbbox())
+    else:
+        im = hexmask(im) if opt.get('hexmask') else trim(im)
+        if opt.get('cutout'): im = cutout(im, sat_max=opt.get('sat_max'))
     w, h = save(key, im)
     manifest.append({'key': key, 'file': f'{key}.webp', 'what': {'tr': tr, 'en': en}, 'page': pg, 'size': [w, h]})
 w, h = save('ex_setup_map', setup_map())
