@@ -1,6 +1,7 @@
 import { CATAN_IMG } from '../../assets/rules/catan';
 import { CATAN } from '../content/catan';
 import { PISTI } from '../content/pisti';
+import { PISTI_IMG } from '../../assets/rules/pisti';
 
 // Game page registry, keyed by the same game id as GAMES (e.g. 'catan'). Games missing here show "COMING SOON".
 // Info card: players, time, age, designer (+ year); a missing field is simply not shown.
@@ -25,8 +26,7 @@ export const GAME_INFO = {
     players: '2–4', // pagat.com: 4 in two teams is the standard game; 2, 3 or 4 playing alone are variants
     designer: 'Traditional',
     video: null,
-    // shortcut: images: {} until PISTI_IMG (assets/rules/pisti/index.js) lands; missing image blocks are skipped meanwhile
-    rules: { book: PISTI, images: {}, subtitle: 'RULES', source: webRef('pagat.com') },
+    rules: { book: PISTI, images: PISTI_IMG, subtitle: 'RULES', source: webRef('pagat.com') },
     titlePlate: require('../../assets/images/title-pisti.png'), // carved "pişti" (fal.ai Ideogram)
   },
 };
