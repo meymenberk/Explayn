@@ -54,6 +54,8 @@ export async function askBot(messages, game, section) {
         signal: ctrl.signal,
       });
       if (res.status === 402 || res.status === 429) return 'The free Game Master is busy (one question every 45 seconds). Please ask again in a moment.';
+      // Pollinations demands a Cloudflare Turnstile token from browser requests (they send an Origin header); native apps are not asked.
+      if (res.status === 403) return 'The free Game Master does not answer in a web browser (its provider asks browsers for a bot check). Please use the phone app.';
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const reply = (await res.json()).choices?.[0]?.message?.content?.trim();
       if (!reply) throw new Error('empty reply');
@@ -61,7 +63,8 @@ export async function askBot(messages, game, section) {
     } finally {
       clearTimeout(timer);
     }
-  } catch {
+  } catch (e) {
+    if (__DEV__) console.warn('askBot failed:', e?.message || e);
     return ERROR_REPLY;
   }
 }
