@@ -1,4 +1,5 @@
 import { Image, ScrollView, StyleSheet, Text, View } from 'react-native';
+import AddGameButton from '../components/AddGameButton';
 import PixelButton from '../components/PixelButton';
 import SearchBar from '../components/SearchBar';
 import Shelf from '../components/Shelf';
@@ -40,6 +41,7 @@ export default function MainMenu({ query, setQuery, library, setLibrary, onScan,
             </View>
 
             <PixelButton big label="▦ FULL LIBRARY" onPress={() => setLibrary(true)} style={s.libraryBtn} />
+            <AddGameButton />
           </>
         )}
       </ScrollView>
