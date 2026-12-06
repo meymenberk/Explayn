@@ -77,3 +77,4 @@ P1 → then A/B/C merged one at a time by the supervisor, each after agy PASS. R
 - 2026-12-06: merged ADD NEW GAME demo camera button (worker-2, expo-image-picker, untested on phone) and image sizing fixes (worker-3, checked on iOS simulator). Both skipped separate QA for live phone testing.
 - 2026-12-06: supervisor added user's videos (catan.mp4 89 s, pisti.mp4 38 s, H.264) and logo (trimmed, cream plaque). Left kitapcik-kule-yarisi-ornek-yatay.mp4 untouched in project root.
 - 2026-12-06: logo transparent (supervisor). Add Game demo page merged (worker-2): camera -> page with photo, TITLE, DETAILS, SAVE (demo only). Not tested on phone camera/keyboard.
+- 2026-12-06: supervisor: logo wordmark white; ADD NEW GAME opens the page directly (no camera, + ADD PHOTO placeholder), expo-image-picker removed.
