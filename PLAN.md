@@ -31,8 +31,8 @@ Workers never edit the same file at the same time; ownership is the "Files owned
 | G3 | Catan game page UI: design proposal first (user OK needed), then build, fal.ai art | worker-3 (w1:pH) | done (merged) | `worker-3` | `mobile/src/screens/GamePage.js`, `mobile/src/components/rules/**`, `mobile/src/data/gameInfo.js`, `mobile/App.js`, `mobile/scripts/gen-images.mjs`, new fal art under `mobile/assets/images/`, package.json/lock/app.json, README game-page + Status + fal jobs |
 | G4 | Upscale low-quality Catan PDF crops with a faithful fal.ai upscaler (no invented detail), cap 30 calls | worker-1 (w1:pJ) | done (merged) | `worker-1` | `mobile/assets/rules/catan/**`, `mobile/scripts/upscale-rules.mjs`, README rulebook-assets |
 | G5 | Pişti rules content (EN) from pagat.com, `content/pisti.js` + SOURCE.md + chat rulebook | worker-2 (w1:pG) | done (merged) | `worker-2` | `mobile/src/content/pisti.js`, `mobile/assets/rules/pisti/SOURCE.md`, `data/rules/**`, askBot.js, Chat.js, README content/chat |
-| G6 | GamePage data-driven per game + Pişti info/title plate (fal Ideogram) | worker-3 (w1:pH) | doing | `worker-3` | GamePage.js, components/rules/**, gameInfo.js, App.js, gen-images.mjs, assets/images/title-* |
-| G7 | Pişti art via fal.ai (cards + example scenes, keys fixed by supervisor), cap ~25 gens | worker-1 (w1:pJ) | doing | `worker-1` | `mobile/assets/rules/pisti/**` except SOURCE.md |
+| G6 | GamePage data-driven per game + Pişti info/title plate (fal Ideogram) | worker-3 (w1:pH) | done (merged) | `worker-3` | GamePage.js, components/rules/**, gameInfo.js, App.js, gen-images.mjs, assets/images/title-* |
+| G7 | Pişti art via fal.ai (cards + example scenes, keys fixed by supervisor), cap ~25 gens | worker-1 (w1:pJ) | done (merged) | `worker-1` | `mobile/assets/rules/pisti/**` except SOURCE.md |
 
 ## Catan page goal (2026-12-06)
 - Source of truth: `mobile/assets/rules/catan/Catan.pdf` (12 pages, TR). Every rule must match it with page refs.
@@ -72,3 +72,4 @@ P1 → then A/B/C merged one at a time by the supervisor, each after agy PASS. R
 - 2026-12-06: user: fix low-quality pictures with fal.ai + Pişti rulebook. User chose pagat.com as Pişti source and fal.ai art. G4/G5/G6 started, G7 queued. Pişti keys: deck_fan card_jack card_2_clubs card_10_diamonds card_ace card_back ex_deal ex_capture ex_pisti ex_jack_capture ex_jack_pisti ex_scoring.
 - 2026-12-06: G4 merged: 21 crops upscaled with fal-ai/esrgan RealESRGAN_x2plus, 26 calls, est. < $0.10. Supervisor checked ex_production by eye. G7 started.
 - 2026-12-06: refactor pane (w1:pE) now read-only QA #2. G5 FAIL (invented suit note, bluff overreach, art claimed) -> fixed -> PASS, merged.
+- 2026-12-06: G7 merged (6 fal calls, cards+scenes drawn in code for correct pips; supervisor checked contact sheet). G6 QA PASS (refactor pane) merged. G5b example texts match art, merged. Nits open: gameInfo.js:25 formatting, README:106 wording, GamePage.js:101 empty page Text for ref sections, tiny PIŞTİ labels baked into scenes.
