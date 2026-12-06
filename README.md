@@ -11,7 +11,7 @@ A mobile app that explains board games. Scan the QR code on a game's box (or pic
 | Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI). |
 | Game page | Catan done as a rulebook: carved wood header, info card, video area (placeholder), summary, contents with jump, every chapter of `src/content/catan.js` on parchment with card-image cost rows and a per-chapter Ask button. Other games show COMING SOON. See [Game page](#game-page). |
 | Rule videos | Not started. |
-| Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebook only for Catan so far, built from `src/content/catan.js` (see [Game Master chat](#game-master-chat)). |
+| Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebooks for Catan and Pişti, built from `src/content/catan.js` / `pisti.js` (see [Game Master chat](#game-master-chat)). |
 | Real QR scanning (camera) | Not started. The scanner is simulated and always "finds" Catan. |
 
 ## Quick start
@@ -54,8 +54,8 @@ Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the brow
 |---|---|
 | `src/constants/data.js` | `img`, `spineImg` (`require`s for every image: emblems square, spines 3:1); `GAMES` (`name`, `meta`, spine `w`/`h`, **`h` must equal `3 * w`**, asserted at load); `SAVED`, `POPULAR` (demo shelves); `PER_SHELF`, `SHELF_H`, `PULL_MS`; palette `C`, font `F`, `hard()` shadow helper. |
 | `src/api/askBot.js` | `askBot(messages, game, section)`, Game Master chat backend (Pollinations, or `EXPO_PUBLIC_CHAT_URL`). |
-| `src/content/catan.js` | `CATAN`: English Catan rules content for the UI and the chat (see [Rules content](#rules-content)). |
-| `src/data/rules/index.js` | `RULES` (AI rulebook text per game id, flattened from `src/content/`) and `sectionText(section)`. |
+| `src/content/catan.js`, `pisti.js` | `CATAN`, `PISTI`: English rules content for the UI and the chat (see [Rules content](#rules-content)). |
+| `src/data/rules/index.js` | `RULES` (AI rulebook text per game id, flattened from `src/content/`) `sectionText(section)` and `sourceRef(section)` (`p. 7, 8` or `pagat: Scoring`). |
 | `src/styles.js` | Styles shared by several files: `btnText`, `panelTitle`, `bookcase`, `plaque`, `plaqueText`. |
 | `src/components/Spine.js` | One box on a shelf. Rotates the landscape spine art upright. Animates "pulled out" when `selected`. |
 | `src/components/Shelf.js` | Plaque + dark compartment + wooden plank, horizontal scroll of spines. |
@@ -169,8 +169,8 @@ Rules visuals come **only from the official rulebook PDF**, `mobile/assets/rules
   - **Default: Pollinations** (`POST https://text.pollinations.ai/openai`, OpenAI-style `messages`, model `openai`). Free, anonymous, **no key and no login**, so there is no secret in the bundle. Limits per IP: one request every 45 s, 100 a day, prompt ≤ 16,000 characters (a 402/429 gets a "busy, ask again" reply). Best effort, no uptime guarantee. Docs: https://github.com/pollinations/pollinations/blob/master/APIDOCS.md
   - **Web browsers are blocked:** from a browser (any request with an `Origin` header) Pollinations returns **403 `Missing Turnstile token`** (a Cloudflare bot check), so the chat does not work in the web preview; askBot then says to use the phone app. Native apps and curl send no `Origin` and get answers. The real fix for web is our own server behind `EXPO_PUBLIC_CHAT_URL`. In dev builds, other askBot failures are logged with `console.warn('askBot failed: …')`.
   - **Privacy:** everything typed in the chat is sent to Pollinations, a third party, under their terms and privacy policy.
-  - System prompt: with a game, "you are the Game Master for <game>, answer only about it, keep it short, plain text, reply in the user's language" plus that game's rulebook (`RULES` in `src/data/rules/index.js`, with page refs like `(p. 7, 8)`), with instructions to cite pages and to say so when the rulebook does not cover the question. With a `section`, it adds "the user is reading section X" and that section's text. A game without a rulebook answers from general knowledge. No game: general board-game helper. Turkish questions get Turkish answers.
-  - Prompt budget: Pollinations caps the prompt at 16,000 characters. The Catan rulebook is ~11,700 characters and the largest section ~2,100, which leaves only ~1,500 for the conversation; older messages are dropped first (the latest question is always sent). If you grow the content, keep rulebook + largest section under ~14,000 characters, or stop repeating the section text.
+  - System prompt: with a game, "you are the Game Master for <game>, answer only about it, keep it short, plain text, reply in the user's language" plus that game's rulebook (`RULES` in `src/data/rules/index.js`, with source refs like `(p. 7, 8)` for Catan or `(pagat: Scoring)` for Pişti), with instructions to cite them and to say so when the rulebook does not cover the question. With a `section`, it adds "the user is reading section X" and that section's text. A game without a rulebook answers from general knowledge. No game: general board-game helper. Turkish questions get Turkish answers.
+  - Prompt budget: Pollinations caps the prompt at 16,000 characters. The Catan rulebook is ~11,700 characters and the largest section ~2,100 (Pişti: ~6,600 and ~1,000), which leaves only ~1,500 for the conversation; older messages are dropped first (the latest question is always sent). If you grow the content, keep rulebook + largest section under ~14,000 characters, or stop repeating the section text.
   - If `EXPO_PUBLIC_CHAT_URL` is set, it POSTs `{ messages: [{ role, content }, ...], game, section }` (section = its `id`) there instead and expects `{ reply: "..." }`.
 - The AI rulebook is generated from `src/content/<game>.js` (see [Rules content](#rules-content)); never write rules for the chat by hand or from memory.
 - Later: for real users, replace Pollinations with our own server. **There is no free Claude API**: it is pay-per-token (the cheapest model, Claude Haiku 5.5, is about $0.10 / 1M input and $0.50 / 1M output tokens). The free claude.ai plan cannot be used from an app.
@@ -184,6 +184,13 @@ Rules visuals come **only from the official rulebook PDF**, `mobile/assets/rules
 - `pages` are PDF page numbers (same as the printed numbers). Sections: `goal` (2), `contents` (3), `setup` (4–5, steps 1–8), `turn` (6), `production` (6–7, incl. 7/hand limit/robber), `trade` (7–8), `building` (8–10), `dev_cards` (10–11), `special` (9, 11: Longest Road, Largest Army), `end` (11), `advanced_setup` (12).
 - Image keys (`res_*`, `dev_*`, `piece_*`, `special_*`, `cost_*`, `ex_*`, …) must exist in `mobile/assets/rules/catan/manifest.json` / `CATAN_IMG` (`index.js`); check this after every content change.
 - To change a rule, check the PDF page first, edit `content/catan.js`; the chat picks it up automatically.
+
+**Pişti** (`mobile/src/content/pisti.js`, `PISTI`):
+
+- **Source of truth:** John McLeod's Pişti page on pagat.com, https://www.pagat.com/fishing/pishti.html (last updated 21 Sep 2016). A dated plain-text copy for QA is in `mobile/assets/rules/pisti/SOURCE.md` (copyrighted: never ship or display it). Nothing from memory or other sites.
+- Pagat's standard game (4 players in partnerships, anticlockwise) is the main rules; other player counts, bluffing and the jack-on-jack doubt are only in the last chapter, `variants`, titled "(not the standard rules)".
+- Same shape as `CATAN`, except each section has **`ref`** (the pagat section name, shown by the UI as the source line) instead of `pages`, and there are no `cost` blocks. Sections (ref): `goal`, `cards_players` (Introduction), `deal` (Cut and First Deal), `play` (The Play), `further_deals` (Further Deals), `pisti` (Pişti), `scoring`, `game_end` (Scoring), `variants` (Variations).
+- Image keys are only these. The art is being made by G7 (worker-1, in progress): the files `mobile/assets/rules/pisti/<key>.webp` and `PISTI_IMG` in `mobile/assets/rules/pisti/index.js` do not exist yet. `deck_fan`, `card_jack`, `card_2_clubs`, `card_10_diamonds`, `card_ace`, `card_back`, `ex_deal`, `ex_capture`, `ex_pisti`, `ex_jack_capture`, `ex_jack_pisti`, `ex_scoring`. `card_2_clubs` and `card_10_diamonds` are not used in the content (the source names no suit).
 
 ## Verifying changes
 
