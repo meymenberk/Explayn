@@ -5,7 +5,7 @@ import { C, GAMES, hard, img } from '../constants/data';
 import { shared } from '../styles';
 import PixelButton from './PixelButton';
 
-export default function Chat({ visible, onClose, game }) {
+export default function Chat({ visible, onClose, game, section }) {
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
@@ -24,7 +24,7 @@ export default function Chat({ visible, onClose, game }) {
     setMessages(next);
     setDraft('');
     setBusy(true);
-    const reply = await askBot(next, game); // never throws
+    const reply = await askBot(next, game, section); // never throws
     if (current.current !== game) return; // game changed while waiting: drop the stale reply
     setMessages([...next, { role: 'assistant', content: reply }]);
     setBusy(false);
@@ -40,7 +40,7 @@ export default function Chat({ visible, onClose, game }) {
         </View>
         <ScrollView style={s.chatLog} contentContainerStyle={{ gap: 8, padding: 10 }}>
           <Text style={[s.bubble, s.botBubble]}>
-            {name ? `I'm your Game Master for ${name}. Ask me about setup, turns, scoring or edge cases.` : 'Ask me about any rule: setup, turns, scoring, edge cases.'}
+            {name ? `I'm your Game Master for ${name}.${section ? ` You're reading "${section.title}" (p. ${section.pages.join(', ')}). Ask me anything about it.` : ' Ask me about setup, turns, scoring or edge cases.'}` : 'Ask me about any rule: setup, turns, scoring, edge cases.'}
           </Text>
           {messages.map((m, i) => (
             <Text key={i} style={[s.bubble, m.role === 'user' ? s.userBubble : s.botBubble]}>{m.content}</Text>
