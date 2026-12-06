@@ -11,7 +11,7 @@ const ERROR_REPLY = 'The Game Master is catching their breath. Please try again 
 // The chat shows plain text, so markdown would appear as raw ** and #.
 const PLAIN = ' Write plain text only: no markdown, no asterisks, no # headings, no tables.';
 
-// Reply in the user's language (the rulebooks are Turkish, questions may not be).
+// Reply in the user's language (the rulebooks are English, questions may not be).
 const LANG = " Reply in the same language as the user's last message.";
 
 function systemPrompt(game, section) {
@@ -20,7 +20,7 @@ function systemPrompt(game, section) {
   const rules = RULES[game];
   return `You are the Game Master for the board game ${name}. Answer only questions about ${name}; politely decline anything else. Keep answers short (a few sentences).${PLAIN}${LANG}` +
     (rules
-      ? ` Base your answers on the rulebook below and mention its page numbers (s. = sayfa) when useful. If the rulebook does not cover the question, say so plainly and do not guess.\n\nRULEBOOK:\n${rules}`
+      ? ` Base your answers on the rulebook below and mention its page numbers (p. = page) when useful. If the rulebook does not cover the question, say so plainly and do not guess.\n\nRULEBOOK:\n${rules}`
       : ' No rulebook is attached, so answer from general knowledge and say when you are unsure.') +
     (section ? `\n\nThe user is reading the section "${section.title}" right now; questions are probably about it. That section:\n${sectionText(section)}` : '');
 }
