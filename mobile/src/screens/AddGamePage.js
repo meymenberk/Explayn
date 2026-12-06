@@ -1,13 +1,13 @@
 import { useState } from 'react';
-import { Animated, Image, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { Animated, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import PixelButton from '../components/PixelButton';
 import { Divider, INK, Kicker, SEPIA, Sheet, TYPE } from '../components/rules/Parchment';
 import { CarvedButton, engraved, Wood } from '../components/rules/Wood';
 import { C, F, hard } from '../constants/data';
 
-// Demo only (presentation): shows the photo just taken plus two inputs; SAVE saves nothing.
+// Demo only (presentation): a photo placeholder plus two inputs; nothing works or is saved.
 // `nav` is the 0..1 menu/page transition value shared with the game page.
-export default function AddGamePage({ nav, photo, onBack }) {
+export default function AddGamePage({ nav, onBack }) {
   const [title, setTitle] = useState('');
   const [details, setDetails] = useState('');
   const [saved, setSaved] = useState(false);
@@ -33,7 +33,7 @@ export default function AddGamePage({ nav, photo, onBack }) {
             <Sheet>
               <Kicker>NEW GAME</Kicker>
               <View style={s.photo}>
-                {photo ? <Image source={{ uri: photo }} style={s.fill} resizeMode="cover" accessibilityLabel="The photo you took" /> : <Text style={s.noPhoto}>NO PHOTO</Text>}
+                <Text style={s.noPhoto}>+ ADD PHOTO</Text>
               </View>
               <Divider />
 
@@ -61,8 +61,7 @@ const s = StyleSheet.create({
   well: { flex: 1, backgroundColor: C.wall, borderWidth: 3, borderTopWidth: 0, borderColor: '#000' },
   body: { padding: 12, paddingBottom: 28 },
   photo: { width: '100%', aspectRatio: 4 / 3, backgroundColor: '#000', borderWidth: 4, borderColor: C.woodDark, alignItems: 'center', justifyContent: 'center', ...hard(4) },
-  fill: { width: '100%', height: '100%' },
-  noPhoto: { fontFamily: F, fontSize: 11, color: C.accent },
+  noPhoto: { fontFamily: F, fontSize: 15, color: C.accent },
   label: { fontFamily: F, fontSize: 9, color: SEPIA, letterSpacing: 1 },
   input: { fontFamily: TYPE, fontSize: 17, color: INK, minHeight: 48, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: '#FBF3DE', borderWidth: 3, borderColor: '#000' },
   multi: { minHeight: 120, lineHeight: 24 },

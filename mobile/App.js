@@ -22,7 +22,7 @@ export default function App() {
   const [found, setFound] = useState(null);
   const [selected, setSelected] = useState(null); // "shelf:game" of the box pulled out
   const [game, setGame] = useState(null); // open game page
-  const [photo, setPhoto] = useState(null); // uri of the photo for the demo Add Game page (null = page closed)
+  const [adding, setAdding] = useState(false); // demo Add Game page open
   const nav = useRef(new Animated.Value(0)).current; // 0 = menu, 1 = game page or Add Game page
   const [chatting, setChatting] = useState(false);
   const [section, setSection] = useState(null); // rulebook section the chat was opened from (null = general)
@@ -40,15 +40,15 @@ export default function App() {
     setGame(id);
     Animated.timing(nav, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
   };
-  const openAdd = (uri) => {
-    setPhoto(uri);
+  const openAdd = () => {
+    setAdding(true);
     Animated.timing(nav, { toValue: 1, duration: 520, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start();
   };
   const goBack = () =>
     Animated.timing(nav, { toValue: 0, duration: 380, easing: Easing.in(Easing.cubic), useNativeDriver: true }).start(() => {
       setGame(null);
       setSelected(null);
-      setPhoto(null);
+      setAdding(false);
     });
   // One tap: the box is pulled out of the shelf, then the game page opens.
   const opening = useRef(false);
@@ -72,15 +72,15 @@ export default function App() {
       <View style={s.stage}>
       {/* Menu zooms into the shelf and fades while the game page rises in. */}
       <Animated.View
-        pointerEvents={game || photo ? 'none' : 'auto'}
+        pointerEvents={game || adding ? 'none' : 'auto'}
         style={{ flex: 1, opacity: nav.interpolate({ inputRange: [0, 1], outputRange: [1, 0] }), transform: [{ scale: nav.interpolate({ inputRange: [0, 1], outputRange: [1, 1.12] }) }] }}>
-      <MainMenu query={query} setQuery={setQuery} library={library} setLibrary={setLibrary} onScan={() => setScanning(true)} onAddPhoto={openAdd} selected={selected} onShelfPress={onShelfPress} />
+      <MainMenu query={query} setQuery={setQuery} library={library} setLibrary={setLibrary} onScan={() => setScanning(true)} onAddGame={openAdd} selected={selected} onShelfPress={onShelfPress} />
       </Animated.View>
 
       {game && <GamePage id={game} nav={nav} onBack={goBack} onAsk={ask} />}
-      {photo && <AddGamePage nav={nav} photo={photo} onBack={goBack} />}
+      {adding && <AddGamePage nav={nav} onBack={goBack} />}
       {/* Above both screens so the chat can be opened on the game page too. Hidden on the Add Game page: it would cover the inputs. */}
-      {!photo && (
+      {!adding && (
         <View pointerEvents="box-none" style={[StyleSheet.absoluteFill, game && { transform: [{ translateY: 12 }] }]}>
           <GameMasterButton onPress={() => ask()} />
         </View>
