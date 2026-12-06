@@ -1,5 +1,6 @@
 import { CATAN_IMG } from '../../assets/rules/catan';
 import { CATAN } from '../content/catan';
+import { PISTI } from '../content/pisti';
 
 // Game page registry, keyed by the same game id as GAMES (e.g. 'catan'). Games missing here show "COMING SOON".
 // Info card: players, time, age, designer (+ year); a missing field is simply not shown.
@@ -8,7 +9,7 @@ import { CATAN } from '../content/catan';
 // video: null → placeholder. To add one: put the file in assets/videos/ and set video: require('../../assets/videos/<file>.mp4') (or a https URL string).
 const bookPages = ({ pages: p }) => `Rulebook ${p.length > 1 ? `pp. ${p[0]}–${p[p.length - 1]}` : `p. ${p[0]}`}`;
 // For a traditional game with no official rulebook: sections carry `ref`, the section name on the source site.
-const webRef = (site) => ({ ref }) => `Source: ${site} · ${ref}`; // used once Pişti content lands
+const webRef = (site) => ({ ref }) => `Source: ${site} · ${ref}`;
 
 export const GAME_INFO = {
   catan: {
@@ -24,8 +25,8 @@ export const GAME_INFO = {
     players: '2–4', // pagat.com: 4 in two teams is the standard game; 2, 3 or 4 playing alone are variants
     designer: 'Traditional',
     video: null,
-    // shortcut: rules wait for src/content/pisti.js (worker-2) to reach main; then add
-    //   rules: { book: PISTI, images: PISTI_IMG ?? {}, subtitle: 'RULES', source: webRef('pagat.com') }
+    // shortcut: images: {} until PISTI_IMG (assets/rules/pisti/index.js) lands; missing image blocks are skipped meanwhile
+    rules: { book: PISTI, images: {}, subtitle: 'RULES', source: webRef('pagat.com') },
     titlePlate: require('../../assets/images/title-pisti.png'), // carved "pişti" (fal.ai Ideogram)
   },
 };

@@ -103,7 +103,7 @@ Looks like reading the rulebook at a walnut desk. All labels are English; rule t
 
 **Adding a game page:** add an entry to `GAME_INFO` with the same key as in `GAMES`: info fields, `video`, optional carved `titlePlate` (Ideogram job like `title-catan`), and for rules `rules: { book, images, subtitle, source }` (content in `src/content/<game>.js`, art in `assets/rules/<game>/`; `source` is `bookPages` or `webRef('<site>')`). Missing image keys are skipped, so content can go live before its art.
 
-**Pişti status:** info card (PLAYERS 2–4 per pagat.com, DESIGN Traditional; TIME and AGE left out until someone gives a source) and the carved plate are live. The `rules` line is ready as a comment in `gameInfo.js`; switch it on once `src/content/pisti.js` is on main (art: `PISTI_IMG` from `assets/rules/pisti/index.js` when it lands). The chat's `sectionText` (`src/data/rules/index.js`) still assumes `pages`, so it must handle `ref` first.
+**Pişti status:** info card (PLAYERS 2–4 per pagat.com, DESIGN Traditional; TIME and AGE left out until someone gives a source) the carved plate and the full rules from `src/content/pisti.js` are live. Art is not: `images: {}` until `PISTI_IMG` (`assets/rules/pisti/index.js`) lands, then put it in the `rules` entry; image blocks are skipped until then.
 
 ## Design rules
 
