@@ -41,6 +41,11 @@ const jobs = {
   bot: ['recraft', 'Pixel art portrait of a wise old game master with a beard holding an open rulebook, warm candle light, crisp pixels, dark brown background, no text', { image_size: 'square_hd' }],
   logo: ['recraft', 'Pixel art video game title logo, the only text is "EXPLAYN" in large chunky gold and wood letters with a dark outline, a small board game meeple beside the text, dark brown background, no other text',
     { colors: [{ r: 42, g: 28, b: 20 }, { r: 107, g: 67, b: 41 }, { r: 217, g: 164, b: 65 }, { r: 240, g: 226, b: 196 }] }],
+  // Game page (rulebook look). parchment sits under every rulebook page.
+  parchment: ['flux', 'seamless texture of old aged parchment paper, flat top-down scan, warm cream and light tan tones, subtle fibers and faint stains, even lighting, no edges, no text, no objects'],
+  // Header + rails: one carved-walnut look.
+  wood: ['ideogram', 'Pixel art texture of dark walnut wood planks, several long horizontal planks stacked top to bottom, detailed wood grain, a few small dark knots, thin dark seams between planks, worn lighter scratches on the plank edges, warm brown tones only, flat straight-on view, the wood fills the entire image edge to edge, no text', { negative_prompt: 'purple, blue, metal, nails, straps, frame, border, perspective, 3d, shadow, background, text' }],
+  'title-catan': ['ideogram', 'Pixel art of the word "CATAN" deeply carved into a dark walnut wooden plank, letters recessed and dark inside with a light beveled edge catching light from the top left, visible wood grain and small knots, flat straight-on front view, the plank fills the entire image edge to edge, the only text is CATAN, no other text', FLAT],
 };
 
 const call = (model, prompt, extra) =>

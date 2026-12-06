@@ -9,7 +9,7 @@ A mobile app that explains board games. Scan the QR code on a game's box (or pic
 | Area | State |
 |---|---|
 | Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI). |
-| Game page | Catan done: info card, overview, video area (placeholder until a video is added). Other games show COMING SOON. See [Game page](#game-page). |
+| Game page | Catan done as a rulebook: carved wood header, info card, video area (placeholder), summary, contents with jump, every chapter of `src/content/catan.js` on parchment with card-image cost rows and a per-chapter Ask button. Other games show COMING SOON. See [Game page](#game-page). |
 | Rule videos | Not started. |
 | Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebook only for Catan so far, built from `src/content/catan.js` (see [Game Master chat](#game-master-chat)). |
 | Real QR scanning (camera) | Not started. The scanner is simulated and always "finds" Catan. |
@@ -44,11 +44,11 @@ mobile/                   the Expo (React Native) app
   AGENTS.md               Expo's own notes for agents (SDK-version warnings etc.)
 ```
 
-Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the browser preview. Extra dependencies: `@expo-google-fonts/press-start-2p` (pixel font) + `expo-font`, `expo-video` (game page videos). Add packages with `npx expo install <pkg>`, not `npm install`.
+Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the browser preview. Extra dependencies: `@expo-google-fonts/press-start-2p` (pixel font) + `expo-font`, `expo-video` (game page videos), `@expo-google-fonts/special-elite` (typewriter font on the parchment), `react-native-safe-area-context` (notch/home bar insets). Add packages with `npx expo install <pkg>`, not `npm install`.
 
 ### `mobile/App.js` and `mobile/src/` map
 
-`App.js` holds the app state (query, library, scanner, selected box, open game, chat), the menu ⇄ game-page transition (`nav` animated value, `openGame`, `goBack`, `onShelfPress`) and the scanner/chat modals. Everything else lives in `src/`. Each component keeps its own `StyleSheet`; styles used by several files are in `src/styles.js` (`shared`).
+`App.js` holds the app state (query, library, scanner, selected box, open game, chat and the rulebook `section` the chat was opened from), wraps everything in `SafeAreaProvider`, the menu ⇄ game-page transition (`nav` animated value, `openGame`, `goBack`, `onShelfPress`) and the scanner/chat modals. Everything else lives in `src/`. Each component keeps its own `StyleSheet`; styles used by several files are in `src/styles.js` (`shared`).
 
 | File | What it holds |
 |---|---|
@@ -62,8 +62,11 @@ Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the brow
 | `src/components/PixelButton.js`, `SearchBar.js`, `Scanner.js`, `GameMasterButton.js`, `Chat.js` | UI pieces. |
 | `src/screens/MainMenu.js` | Scrolling menu: logo, search, scan panel, SAVED/POPULAR shelves, library button; shows `Library` when the library is open. |
 | `src/screens/Library.js` | Full-library bookcase (`PER_SHELF` per row). |
-| `src/screens/GamePage.js` | Game page for the open game (`id` prop): title + ◀ BACK, emblem and facts card, overview, 16:9 video area (`expo-video`). Rise-in animation. |
-| `src/data/gameInfo.js` | `GAME_INFO`: per-game page content keyed by `GAMES` id (players, time, age, designer, year, overview, `video`). |
+| `src/screens/GamePage.js` | Game page for the open game (`id` prop), see [Game page](#game-page). Rise-in animation. |
+| `src/data/gameInfo.js` | `GAME_INFO`: per-game page data keyed by `GAMES` id (players, time, age, designer, year, `video`, `rules: { book, images }`, `titlePlate`). |
+| `src/components/rules/Wood.js` | `Wood` (walnut texture; `faint` = flat wood with a hint of grain), `CarvedButton` (46 px recess), `engraved` text style, `TYPE` (Special Elite). |
+| `src/components/rules/Parchment.js` | `Sheet` (one parchment page + optional page footer), `Divider`, `Kicker`, ink colours `INK`/`SEPIA`. |
+| `src/components/rules/Blocks.js` | `Block`: renders one content block (`p`, `list`, `example`, `image`, `cost`). Cost items show as card images; repeated cards are fanned with a ×n badge. |
 
 If you add real navigation, Expo Router is the recommended way (see `mobile/AGENTS.md`).
 
@@ -86,13 +89,19 @@ Top to bottom:
 
 Opens when a box is tapped (or OPEN GAME in the scanner). `App.js` passes the open game's id (`GAMES` key, e.g. `'catan'`) to `GamePage` as `id`, and to `Chat` as `game`.
 
-- Header: game name (pixel font, gold) + ◀ BACK.
-- If the game is in `GAME_INFO` (only Catan for now): a wooden card with the emblem and PLAYERS / TIME / AGE / DESIGN, an OVERVIEW panel, and a HOW TO PLAY panel with a 16:9 video frame.
-- Otherwise: a COMING SOON panel.
+Looks like reading the rulebook at a walnut desk. All labels are English; rule text comes from the content file as is.
+
+- **Header** (wood texture): ◀ and ☰ are carved 46 px recesses (Back, and jump to Contents); the middle is the carved title plate (`GAME_INFO.titlePlate`, else the name as engraved pixel text) with RULEBOOK under it.
+- **Reading well** between flat-wood side rails, scrolling, top to bottom: info card (PLAYERS / TIME / AGE / DESIGN), HOW TO PLAY video frame, then if `GAME_INFO[id].rules` exists: SUMMARY sheet (19 px text), CONTENTS sheet (48 px rows; a tap scrolls to that chapter, measured at tap time), one parchment sheet per `book.sections` entry (CHAPTER n, title, divider, blocks, ASK THE GAME MASTER button, "— Rulebook p. n —" footer).
+- **Ask button** → `onAsk(section)` → `App` stores the section and opens `Chat` with `section`, so the Game Master answers about that chapter. The floating Game Master button opens the chat with no section.
+- **Base plank** (94 px) under the well holds the floating Game Master button (App lowers it 12 px on this page), so it never covers text.
+- Fonts: Press Start 2P for labels; Special Elite (typewriter) for everything on the parchment and the facts. Special Elite covers Turkish İ ı Ş ş Ğ ğ; **Press Start 2P has no `İ`**, so don't use it for Turkish text.
+- Mobile checks used: 390×844, 360×780, 320×640 phone emulation (Playwright with `isMobile`); touch targets ≥ 44 px, body ≥ 15 px, no horizontal scroll.
+- No `GAME_INFO` entry: COMING SOON panel.
 
 **Adding a video:** put the file in `mobile/assets/videos/` (e.g. `catan.mp4`) and set the game's `video` in `src/data/gameInfo.js` to `require('../../assets/videos/catan.mp4')` (a `https://...` URL string also works). With `video: null` the frame shows "VIDEO COMING SOON"; with a source it plays with native controls (`expo-video` `VideoView`, works on web too).
 
-**Adding game info:** add an entry to `GAME_INFO` with the same key as in `GAMES`.
+**Adding game info:** add an entry to `GAME_INFO` with the same key as in `GAMES`. For a rulebook, add `rules: { book, images }` (content in `src/content/<game>.js`, crops in `assets/rules/<game>/`) and optionally a carved `titlePlate` (Ideogram job like `title-catan`).
 
 ## Design rules
 
@@ -122,6 +131,11 @@ Which model is used for what (learned the hard way):
 | Spines `spine-*.webp` (Catan, Chess, Monopoly, Risk, Okey, Tavla) | Recraft v3 (`fal-ai/recraft/v3/text-to-image`), `digital_illustration/pixel_art` | Older approach. Recraft maxes out at 2:1, so the app crops top/bottom. The user likes these; regenerate with Ideogram only if asked. |
 | Square emblems `<game>.jpg` (scanner result) | FLUX schnell (`fal-ai/flux/schnell`) | Cheap, no text needed. |
 | `logo.webp`, `qr.webp`, `bot.webp` | Recraft v3 pixel art | Good text + pixel style. The logo needs the brand `colors` palette passed, otherwise it comes out on white or off-theme. |
+| Game page `wood.png` (walnut planks) | Ideogram v2 3:1 + `negative_prompt` (purple, blue, metal, straps, frame, perspective…) | **Use Ideogram for textures.** Recraft pixel_art wood came back 3 times with purple shading, sky, perspective or metal straps; FLUX wood looks photographic next to pixel art. |
+| Game page `title-catan.png` (CATAN carved into wood) | Ideogram v2 3:1 + `FLAT` | Text carved into wood, spelling correct first try. |
+| Game page `parchment.jpg` | FLUX schnell | Cheap, no text. Shown at 40 % opacity so the sheet stays clean. |
+
+Also rejected while designing the game page (don't retry the same way): Recraft ornamental divider (came out as a wood frieze on blue) and Recraft signboard banner (grey background); Recraft carved icon buttons (wrong arrow direction, isometric). Dividers and the carved ◀/☰ buttons are drawn in code instead.
 
 **Spine rules:**
 
@@ -198,3 +212,4 @@ Headless Chrome screenshots work too. Note that Chrome enforces a minimum window
 - Spine prompts are based on the real boxes (Catan, UNO, Ticket to Ride). Pişti has no box of its own (it's played with a standard İskambil deck), so its spine is a card-table design.
 - Spines were being cropped because they were generated at 2:1 → switched to **exact 3:1** (Ideogram) for UNO, Pişti and Ticket to Ride, and made every spine 3:1.
 - Tap behaviour: briefly "pull out, then tap again to open" → now a **single tap** pulls the box out and then opens the game page.
+- **Game page = rulebook (G3):** reviewed in 3 mockup rounds. Wood header with a carved CATAN plate and carved ◀/☰; parchment sheets with typewriter text (Special Elite); textures kept subtle (texture mainly on the header, flat wood elsewhere, parchment at 40 %). All labels English. Video right after the info card, then summary, contents, chapters. Per-chapter "Ask the Game Master" opens the chat with that section.
