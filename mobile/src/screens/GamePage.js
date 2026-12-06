@@ -149,7 +149,7 @@ const Fact = ({ label, value }) => !value ? null : (
 );
 
 const s = StyleSheet.create({
-  gamePage: { ...StyleSheet.absoluteFillObject, backgroundColor: C.wall },
+  gamePage: { ...StyleSheet.absoluteFill, backgroundColor: C.wall },
   header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingVertical: 8, borderBottomWidth: 4, borderBottomColor: '#000' },
   titleBox: { flex: 1, alignItems: 'center', gap: 4 },
   // Carved plate (fal.ai, 3:1) sunk into the plank: dark top/left wall, lit bottom/right lip.

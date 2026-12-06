@@ -114,6 +114,7 @@ Look: **realistic pixel art**, dark wood bookcase. Not cute (the first "cute" ve
 - Square corners, thick black borders (3–4 px), **hard offset shadows** (`hard(n)` helper, no blur).
 - Game boxes stand upright **side by side with only the spine showing**, like a real shelf, with varied heights.
 - Buttons press down (shift 3 px, shadow shrinks).
+- **Native-safe styles (RN 0.88):** use `StyleSheet.absoluteFill`, never `absoluteFillObject` (removed on native, still works on web, so the bug only shows on a phone: the view loses `position:'absolute'` and lays out in the flow). No `ImageBackground` (deprecated): use a `View` plus an absolute `Image`. Absolute overlays in `App.js` live inside a plain `View` (`stage`) that sits inside the `SafeAreaView`.
 
 ## Assets (all generated with fal.ai)
 

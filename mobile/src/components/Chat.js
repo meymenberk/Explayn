@@ -58,7 +58,7 @@ export default function Chat({ visible, onClose, game, section }) {
 }
 
 const s = StyleSheet.create({
-  chatBackdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.35)' },
+  chatBackdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(0,0,0,0.35)' },
   chatPop: { position: 'absolute', right: 16, bottom: 120, width: 340, maxWidth: '92%', height: 440, maxHeight: '75%', backgroundColor: C.panel, borderWidth: 4, borderColor: '#000', padding: 12, gap: 10, ...hard(8) },
   chatHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   chatAvatar: { width: 44, height: 44, borderRadius: 22, borderWidth: 3, borderColor: '#000' },
