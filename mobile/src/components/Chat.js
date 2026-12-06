@@ -1,14 +1,22 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { askBot } from '../api/askBot';
-import { C, hard, img } from '../constants/data';
+import { C, GAMES, hard, img } from '../constants/data';
 import { shared } from '../styles';
 import PixelButton from './PixelButton';
 
-export default function Chat({ visible, onClose }) {
+export default function Chat({ visible, onClose, game }) {
   const [messages, setMessages] = useState([]);
   const [draft, setDraft] = useState('');
   const [busy, setBusy] = useState(false);
+  const name = game && GAMES[game]?.name;
+  const current = useRef(game);
+  // New game, new conversation.
+  useEffect(() => {
+    current.current = game;
+    setMessages([]);
+    setBusy(false);
+  }, [game]);
   const send = async () => {
     const text = draft.trim();
     if (!text || busy) return;
@@ -16,13 +24,10 @@ export default function Chat({ visible, onClose }) {
     setMessages(next);
     setDraft('');
     setBusy(true);
-    try {
-      setMessages([...next, { role: 'assistant', content: await askBot(next) }]);
-    } catch {
-      setMessages([...next, { role: 'assistant', content: 'Could not reach the Game Master. Try again.' }]);
-    } finally {
-      setBusy(false);
-    }
+    const reply = await askBot(next, game); // never throws
+    if (current.current !== game) return; // game changed while waiting: drop the stale reply
+    setMessages([...next, { role: 'assistant', content: reply }]);
+    setBusy(false);
   };
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -30,11 +35,13 @@ export default function Chat({ visible, onClose }) {
       <View style={s.chatPop}>
         <View style={s.chatHead}>
           <Image source={img.bot} style={s.chatAvatar} />
-          <Text style={[shared.panelTitle, { flex: 1, textAlign: 'left', fontSize: 11 }]}>GAME MASTER</Text>
+          <Text style={[shared.panelTitle, { flex: 1, textAlign: 'left', fontSize: 11 }]}>{name ? `GAME MASTER: ${name}` : 'GAME MASTER'}</Text>
           <PixelButton label="X" onPress={onClose} />
         </View>
         <ScrollView style={s.chatLog} contentContainerStyle={{ gap: 8, padding: 10 }}>
-          <Text style={[s.bubble, s.botBubble]}>Ask me about any rule: setup, turns, scoring, edge cases.</Text>
+          <Text style={[s.bubble, s.botBubble]}>
+            {name ? `I'm your Game Master for ${name}. Ask me about setup, turns, scoring or edge cases.` : 'Ask me about any rule: setup, turns, scoring, edge cases.'}
+          </Text>
           {messages.map((m, i) => (
             <Text key={i} style={[s.bubble, m.role === 'user' ? s.userBubble : s.botBubble]}>{m.content}</Text>
           ))}

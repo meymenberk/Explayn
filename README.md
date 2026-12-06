@@ -8,10 +8,10 @@ A mobile app that explains board games. Scan the QR code on a game's box (or pic
 
 | Area | State |
 |---|---|
-| Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (demo replies). |
+| Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI). |
 | Game page | **Empty placeholder** with only a ◀ BACK button. Design not started. |
 | Rule videos | Not started. |
-| Game Master chat backend | Not started. The app falls back to a demo reply (see [Game Master chat](#game-master-chat)). |
+| Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebook only for Catan so far (see [Game Master chat](#game-master-chat)). |
 | Real QR scanning (camera) | Not started. The scanner is simulated and always "finds" Catan. |
 
 ## Quick start
@@ -36,7 +36,7 @@ README.md                 this file
 design/                   early style explorations (A: Tabletop, B: Game Night, C: Bold Blocks); historical only
 mobile/                   the Expo (React Native) app
   App.js                  app state, transitions and modals; imports everything from src/
-  src/                    constants/, components/, screens/, api/, styles.js (see below)
+  src/                    constants/, components/, screens/, api/, data/rules/, styles.js (see below)
   app.json, index.js      Expo config / entry
   assets/images/          all generated art (fal.ai), see "Assets"
   scripts/gen-images.mjs  regenerates art via fal.ai
@@ -53,7 +53,8 @@ Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the brow
 | File | What it holds |
 |---|---|
 | `src/constants/data.js` | `img`, `spineImg` (`require`s for every image: emblems square, spines 3:1); `GAMES` (`name`, `meta`, spine `w`/`h`, **`h` must equal `3 * w`**, asserted at load); `SAVED`, `POPULAR` (demo shelves); `PER_SHELF`, `SHELF_H`, `PULL_MS`; palette `C`, font `F`, `hard()` shadow helper. |
-| `src/api/askBot.js` | `askBot()`, Game Master chat backend seam. |
+| `src/api/askBot.js` | `askBot(messages, game)`, Game Master chat backend (Pollinations, or `EXPO_PUBLIC_CHAT_URL`). |
+| `src/data/rules/` | Rulebook text per game id (`index.js` exports `RULES`). Only `catan.js` so far. |
 | `src/styles.js` | Styles shared by several files: `btnText`, `panelTitle`, `bookcase`, `plaque`, `plaqueText`. |
 | `src/components/Spine.js` | One box on a shelf. Rotates the landscape spine art upright. Animates "pulled out" when `selected`. |
 | `src/components/Shelf.js` | Plaque + dark compartment + wooden plank, horizontal scroll of spines. |
@@ -124,9 +125,14 @@ Which model is used for what (learned the hard way):
 
 ## Game Master chat
 
-- UI: `src/components/GameMasterButton.js` + `Chat.js`.
-- Backend seam: `askBot(messages)` in `src/api/askBot.js`. If `EXPO_PUBLIC_CHAT_URL` is set, it POSTs `{ messages: [{ role, content }, ...] }` there and expects `{ reply: "..." }`. Otherwise it returns a fixed demo reply.
-- Plan: connect it to Claude. **There is no free Claude API**: it is pay-per-token (the cheapest model, Claude Haiku 5.5, is about $0.10 / 1M input and $0.50 / 1M output tokens). The free claude.ai plan cannot be used from an app.
+- UI: `src/components/GameMasterButton.js` + `Chat.js`. `Chat` takes a `game` prop (a `GAMES` id, e.g. `'catan'`, or `null`). With a game, the header and greeting name it; changing the game starts a new conversation (a reply still pending for the old game is dropped).
+- Backend: `askBot(messages, game)` in `src/api/askBot.js`. It never throws: on any error or after a 30 s timeout it returns a short friendly reply.
+  - **Default: Pollinations** (`POST https://text.pollinations.ai/openai`, OpenAI-style `messages`, model `openai`). Free, anonymous, **no key and no login**, so there is no secret in the bundle. Limits per IP: one request every 45 s, 100 a day, prompt ≤ 16,000 characters (a 402/429 gets a "busy, ask again" reply). Best effort, no uptime guarantee. Docs: https://github.com/pollinations/pollinations/blob/master/APIDOCS.md
+  - **Privacy:** everything typed in the chat is sent to Pollinations, a third party, under their terms and privacy policy.
+  - System prompt: with a game, "you are the Game Master for <game>, answer only about it, keep it short" plus that game's rulebook from `src/data/rules/`, with instructions to say so when the rulebook does not cover the question. A game without a rulebook answers from general knowledge. No game: general board-game helper. Old messages are dropped first if the prompt would go over the limit, so keep each rulebook well under ~10,000 characters (Catan is ~4,800).
+  - If `EXPO_PUBLIC_CHAT_URL` is set, it POSTs `{ messages: [{ role, content }, ...], game }` there instead and expects `{ reply: "..." }`.
+- Rulebooks (`src/data/rules/<id>.js`, registered in `index.js`) are **our own summaries**, never copied rulebook text (copyright).
+- Later: for real users, replace Pollinations with our own server. **There is no free Claude API**: it is pay-per-token (the cheapest model, Claude Haiku 5.5, is about $0.10 / 1M input and $0.50 / 1M output tokens). The free claude.ai plan cannot be used from an app.
 - **The Claude API key must never be in the app bundle** (anyone could extract it). Build a small server (or serverless function) that holds the key, calls Claude, and is what `EXPO_PUBLIC_CHAT_URL` points to.
 
 ## Verifying changes

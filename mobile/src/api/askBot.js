@@ -1,12 +1,60 @@
-// Chat backend seam. The Claude API key must stay on a server, never in the app:
-// set EXPO_PUBLIC_CHAT_URL to that server's endpoint ({messages} in, {reply} out).
-export async function askBot(messages) {
-  const url = process.env.EXPO_PUBLIC_CHAT_URL;
-  if (!url) {
-    await new Promise((r) => setTimeout(r, 700));
-    return 'Demo mode: the Game Master is not connected yet. Once the chat server is set up, I will answer rules questions here.';
+import { GAMES } from '../constants/data';
+import { RULES } from '../data/rules';
+
+// Free, keyless, anonymous AI (https://github.com/pollinations/pollinations/blob/master/APIDOCS.md).
+// shortcut: Pollinations allows 1 request / 45 s and 100 a day per IP, prompt ≤ 16,000 chars; move to our own server (EXPO_PUBLIC_CHAT_URL) for real users.
+const POLLINATIONS = 'https://text.pollinations.ai/openai';
+const MAX_PROMPT = 15000;
+const TIMEOUT_MS = 30000;
+const ERROR_REPLY = 'The Game Master is catching their breath. Please try again in a minute.';
+
+function systemPrompt(game) {
+  const name = game && GAMES[game]?.name;
+  if (!name) return 'You are the Game Master, a friendly board-game rules helper. Answer questions about board game rules clearly and briefly (a few sentences). If you are not sure, say so.';
+  const rules = RULES[game];
+  return `You are the Game Master for the board game ${name}. Answer only questions about ${name}; politely decline anything else. Keep answers short (a few sentences).` +
+    (rules
+      ? ` Base your answers on the rulebook below. If the rulebook does not cover the question, say so plainly and do not guess.\n\nRULEBOOK:\n${rules}`
+      : ' No rulebook is attached, so answer from general knowledge and say when you are unsure.');
+}
+
+// Keep the system prompt plus the newest messages that fit the free tier's prompt limit.
+function fit(system, messages) {
+  let budget = MAX_PROMPT - system.length;
+  const kept = [];
+  for (let i = messages.length - 1; i >= 0 && budget - messages[i].content.length > 0; i--) {
+    budget -= messages[i].content.length;
+    kept.unshift(messages[i]);
   }
-  const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages }) });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return (await res.json()).reply;
+  return [{ role: 'system', content: system }, ...kept];
+}
+
+export async function askBot(messages, game) {
+  const url = process.env.EXPO_PUBLIC_CHAT_URL;
+  try {
+    if (url) {
+      const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages, game }) });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return (await res.json()).reply || ERROR_REPLY;
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), TIMEOUT_MS);
+    try {
+      const res = await fetch(POLLINATIONS, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ model: 'openai', messages: fit(systemPrompt(game), messages) }),
+        signal: ctrl.signal,
+      });
+      if (res.status === 402 || res.status === 429) return 'The free Game Master is busy (one question every 45 seconds). Please ask again in a moment.';
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const reply = (await res.json()).choices?.[0]?.message?.content?.trim();
+      if (!reply) throw new Error('empty reply');
+      return reply;
+    } finally {
+      clearTimeout(timer);
+    }
+  } catch {
+    return ERROR_REPLY;
+  }
 }
