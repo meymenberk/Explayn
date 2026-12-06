@@ -26,6 +26,19 @@ Workers never edit the same file at the same time; ownership is the "Files owned
 | A | Game page (Catan only): info + video slot (expo-video, `video: null` placeholder) | worker-1 (w1:pJ) | done (merged) | `worker-1` (based on refactor) | `mobile/src/screens/GamePage.js`, `mobile/src/data/gameInfo.js`, `mobile/App.js`, package.json/lock, app.json, README game-page section |
 | B | Game Master chat: free no-key AI (Pollinations), game-aware system prompt + Catan rules in our own words | worker-2 (w1:pG) | done (merged) | `worker-2` (based on refactor) | `mobile/src/api/askBot.js`, `mobile/src/components/Chat.js`, `mobile/src/data/rules/**`, README chat section |
 | C | Real QR scanning with expo-camera (SDK 58), web keeps simulated fallback | worker `qr` | todo (after P1) | `qr` | `mobile/src/components/Scanner.js`, package.json/app.json (via `npx expo install`), README scanner section |
+| G1 | Catan rulebook PDF -> cropped webp assets (300 dpi) + `manifest.json` + `index.js` require map | worker-1 (w1:pJ) | doing | `worker-1` | `mobile/assets/rules/catan/**` (except Catan.pdf), README rulebook-assets section |
+| G2 | Catan rules content (Turkish, own words, page refs, example boxes, image keys) in `mobile/src/content/catan.js`; chat rulebook + per-section context from it | worker-2 (w1:pG) | doing | `worker-2` | `mobile/src/content/**`, `mobile/src/api/askBot.js`, `mobile/src/components/Chat.js`, `mobile/src/data/rules/**`, README chat/content sections |
+| G3 | Catan game page UI: design proposal first (user OK needed), then build, fal.ai art | worker-3 (w1:pH) | doing (proposal) | `worker-3` | `mobile/src/screens/GamePage.js`, `mobile/src/components/rules/**`, `mobile/src/data/gameInfo.js`, `mobile/App.js`, `mobile/scripts/gen-images.mjs`, new fal art under `mobile/assets/images/`, package.json/lock/app.json, README game-page + Status + fal jobs |
+
+## Catan page goal (2026-12-06)
+- Source of truth: `mobile/assets/rules/catan/Catan.pdf` (12 pages, TR). Every rule must match it with page refs.
+- Merge order: G1 -> G2 -> G3 (G3 rebased on both). QA: build + phone viewports 390x844 / 360x780 / 320 + rules-accuracy vs PDF.
+- Content shape (contract between G2 and G3): `CATAN = { summary: [str], sections: [{ id, title, pages: [n], blocks: [ {type:"p",text} | {type:"example",title?,text,image?} | {type:"image",key,caption?} | {type:"cost",label,items:[key],result?:key} | {type:"list",items:[str]} ] }] }`. Image keys = keys of `CATAN_IMG` in `mobile/assets/rules/catan/index.js` (G1).
+- Chat contract: App.js (G3) passes `section` (a CATAN section object or null) to `<Chat section game />`; Chat/askBot (G2) add it as context.
+
+## fal.ai log (budget 10 generations for this goal)
+| # | Prompt | Model | File | Used? |
+|---|---|---|---|---|
 
 ## Merge order
 P1 → then A/B/C merged one at a time by the supervisor, each after agy PASS. README conflicts are resolved by the supervisor.
@@ -45,3 +58,4 @@ P1 → then A/B/C merged one at a time by the supervisor, each after agy PASS. R
 - 2026-12-06: P1 agy PASS, merged into main, web export on main clean.
 - 2026-12-06: B agy PASS (note: replies show raw markdown **; follow-up). Merged. A rebased onto main (README conflict resolved), sent to QA.
 - 2026-12-06: A FAIL (Game Master button unusable on game page) -> fixed by worker-1 -> PASS. Markdown follow-up by worker-2 merged. A merged; web export on main clean. Waiting for user to check Catan.
+- 2026-12-06: NEW GOAL Catan page. PDF moved to mobile/assets/rules/catan/Catan.pdf (9ddea9f). FAL_KEY present. No pdftoppm/pymupdf installed (PIL yes). G1/G2/G3 assigned.
