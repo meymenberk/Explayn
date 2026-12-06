@@ -9,7 +9,7 @@ A mobile app that explains board games. Scan the QR code on a game's box (or pic
 | Area | State |
 |---|---|
 | Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI). |
-| Game page | **Empty placeholder** with only a ◀ BACK button. Design not started. |
+| Game page | Catan done: info card, overview, video area (placeholder until a video is added). Other games show COMING SOON. See [Game page](#game-page). |
 | Rule videos | Not started. |
 | Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebook only for Catan so far (see [Game Master chat](#game-master-chat)). |
 | Real QR scanning (camera) | Not started. The scanner is simulated and always "finds" Catan. |
@@ -44,7 +44,7 @@ mobile/                   the Expo (React Native) app
   AGENTS.md               Expo's own notes for agents (SDK-version warnings etc.)
 ```
 
-Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the browser preview. Only extra dependency: `@expo-google-fonts/press-start-2p` (pixel font) + `expo-font`. Add packages with `npx expo install <pkg>`, not `npm install`.
+Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the browser preview. Extra dependencies: `@expo-google-fonts/press-start-2p` (pixel font) + `expo-font`, `expo-video` (game page videos). Add packages with `npx expo install <pkg>`, not `npm install`.
 
 ### `mobile/App.js` and `mobile/src/` map
 
@@ -61,7 +61,8 @@ Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the brow
 | `src/components/PixelButton.js`, `SearchBar.js`, `Scanner.js`, `GameMasterButton.js`, `Chat.js` | UI pieces. |
 | `src/screens/MainMenu.js` | Scrolling menu: logo, search, scan panel, SAVED/POPULAR shelves, library button; shows `Library` when the library is open. |
 | `src/screens/Library.js` | Full-library bookcase (`PER_SHELF` per row). |
-| `src/screens/GamePage.js` | Game page placeholder (only ◀ BACK) with the rise-in animation. Design it here. |
+| `src/screens/GamePage.js` | Game page for the open game (`id` prop): title + ◀ BACK, emblem and facts card, overview, 16:9 video area (`expo-video`). Rise-in animation. |
+| `src/data/gameInfo.js` | `GAME_INFO`: per-game page content keyed by `GAMES` id (players, time, age, designer, year, overview, `video`). |
 
 If you add real navigation, Expo Router is the recommended way (see `mobile/AGENTS.md`).
 
@@ -79,6 +80,18 @@ Top to bottom:
 **Tapping a box (single tap):** the box is pulled half out of the shelf (grows 12 %, lifts, gold frame) for `PULL_MS` (450 ms), then the game page opens. Taps during that time are ignored. There is **no** second tap.
 
 **Transition to the game page:** the menu zooms in (scale 1 → 1.12) and fades out while the game page rises in (slides up 80 px, scale 0.92 → 1, fades in), 520 ms ease-out. BACK plays it in reverse (380 ms) and puts the box back on the shelf.
+
+## Game page
+
+Opens when a box is tapped (or OPEN GAME in the scanner). `App.js` passes the open game's id (`GAMES` key, e.g. `'catan'`) to `GamePage` as `id`, and to `Chat` as `game`.
+
+- Header: game name (pixel font, gold) + ◀ BACK.
+- If the game is in `GAME_INFO` (only Catan for now): a wooden card with the emblem and PLAYERS / TIME / AGE / DESIGN, an OVERVIEW panel, and a HOW TO PLAY panel with a 16:9 video frame.
+- Otherwise: a COMING SOON panel.
+
+**Adding a video:** put the file in `mobile/assets/videos/` (e.g. `catan.mp4`) and set the game's `video` in `src/data/gameInfo.js` to `require('../../assets/videos/catan.mp4')` (a `https://...` URL string also works). With `video: null` the frame shows "VIDEO COMING SOON"; with a source it plays with native controls (`expo-video` `VideoView`, works on web too).
+
+**Adding game info:** add an entry to `GAME_INFO` with the same key as in `GAMES`.
 
 ## Design rules
 
