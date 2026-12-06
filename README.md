@@ -1,14 +1,161 @@
 # Explayn
 
-A mobile app that explains board games. Scan the QR code on a game's box (or pick the game from a list) and watch a short video explanation of the rules.
+A mobile app that explains board games. Scan the QR code on a game's box (or pick the game from a shelf) and get its rules explained: short video explanations, plus a "Game Master" chat for rule questions.
 
-- **Launch games:** Catan, Pişti
-- **Planned stack:** Expo (React Native); explainer videos generated with fal.ai
-- **Status:** design phase, no app code yet
+**Read this whole file before changing anything.** Several agents work on this project; this README is the shared source of truth. If you change behaviour, structure or a rule below, update this file in the same change.
 
-## Folder
+## Status
 
-- `design/` — main menu style options (A: Tabletop, B: Game Night, C: Bold Blocks)
-- `design/mockups/` — HTML source used to render those images
+| Area | State |
+|---|---|
+| Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (demo replies). |
+| Game page | **Empty placeholder** with only a ◀ BACK button. Design not started. |
+| Rule videos | Not started. |
+| Game Master chat backend | Not started. The app falls back to a demo reply (see [Game Master chat](#game-master-chat)). |
+| Real QR scanning (camera) | Not started. The scanner is simulated and always "finds" Catan. |
 
-Secrets (e.g. the fal.ai key) go in `.env`, which is git-ignored.
+## Quick start
+
+```bash
+cd mobile
+npm install
+npx expo start --web     # or: npx expo start  (then open in Expo Go on a phone)
+```
+
+Secrets live in `.env` at the **project root** (git-ignored). Current keys:
+
+- `FAL_KEY`: fal.ai API key, only used by `mobile/scripts/gen-images.mjs`.
+
+Never print, log or commit a key. To check one is present, use `grep -c '^FAL_KEY=' .env`, never `cat .env`.
+
+## Repository layout
+
+```
+.env                      secrets (git-ignored)
+README.md                 this file
+design/                   early style explorations (A: Tabletop, B: Game Night, C: Bold Blocks); historical only
+mobile/                   the Expo (React Native) app
+  App.js                  the whole app today (single file, see below)
+  app.json, index.js      Expo config / entry
+  assets/images/          all generated art (fal.ai), see "Assets"
+  scripts/gen-images.mjs  regenerates art via fal.ai
+  preview.png             latest screenshot of the main menu
+  AGENTS.md               Expo's own notes for agents (SDK-version warnings etc.)
+```
+
+Stack: Expo SDK 58, React Native 0.88, React 19, `react-native-web` for the browser preview. Only extra dependency: `@expo-google-fonts/press-start-2p` (pixel font) + `expo-font`. Add packages with `npx expo install <pkg>`, not `npm install`.
+
+### `mobile/App.js` map
+
+Everything is in one file for now, top to bottom:
+
+| Piece | What it does |
+|---|---|
+| `img`, `spineImg` | `require`s for every image. Emblems (square) and spines (3:1). |
+| `GAMES` | Game catalogue: `name`, `meta` (players · time), spine size `w`/`h`. **`h` must equal `3 * w`** (asserted at load). |
+| `SAVED`, `POPULAR` | Which games appear on the two main-menu shelves (hard-coded demo data). |
+| `PER_SHELF`, `SHELF_H`, `PULL_MS` | Full-library games per row, shelf height, pull-out time before the game page opens. |
+| `askBot()` | Game Master chat backend seam. |
+| `C`, `F` | Colour palette and pixel font name. |
+| `Spine` | One box on a shelf. Rotates the landscape spine art upright. Animates "pulled out" when `selected`. |
+| `Shelf` | Plaque + dark compartment + wooden plank, horizontal scroll of spines. |
+| `PixelButton`, `SearchBar`, `Scanner`, `GameMasterButton`, `Chat` | UI pieces. |
+| `App` | State, main menu, full library, game page, transition, modals. |
+| `s` (StyleSheet) | All styles at the bottom. |
+
+When the game page gets designed, split it into its own file (e.g. `mobile/src/GamePage.js`) instead of growing `App.js`. If you add real navigation, Expo Router is the recommended way (see `mobile/AGENTS.md`).
+
+## Main menu: how it behaves (current spec)
+
+Top to bottom:
+
+1. **Logo** (`logo.webp`, fal.ai). In the full library a ◀ BACK button sits on the right.
+2. **Search bar**: big, full width, always visible. Filters every shelf on screen by game name (case-insensitive substring). ✕ clears it.
+3. **SCAN A BOX** panel → opens the scanner modal. Demo: a green line sweeps for 2 s, then "FOUND: CATAN" → OPEN GAME goes straight to the game page.
+4. **Bookcase** with two shelves: **SAVED** and **POPULAR**.
+5. **▦ FULL LIBRARY** button → swaps the menu for one big bookcase of all games, `PER_SHELF` per row. ◀ BACK returns.
+6. **Game Master** button: round pulsing portrait fixed at the bottom right, labelled GAME MASTER. Opens a chat pop-up above it. Tapping outside closes it.
+
+**Tapping a box (single tap):** the box is pulled half out of the shelf (grows 12 %, lifts, gold frame) for `PULL_MS` (450 ms), then the game page opens. Taps during that time are ignored. There is **no** second tap.
+
+**Transition to the game page:** the menu zooms in (scale 1 → 1.12) and fades out while the game page rises in (slides up 80 px, scale 0.92 → 1, fades in), 520 ms ease-out. BACK plays it in reverse (380 ms) and puts the box back on the shelf.
+
+## Design rules
+
+Look: **realistic pixel art**, dark wood bookcase. Not cute (the first "cute" version was rejected).
+
+- Palette (`C` in App.js): wall `#2A1C14`, wood `#6B4329` / light `#8A5A38` / dark `#3E2617`, panel cream `#F0E2C4`, accent gold `#D9A441`, ink `#2A1C14`.
+- Font: Press Start 2P for titles, buttons and labels. The system font is fine for body text and inputs (readability).
+- Square corners, thick black borders (3–4 px), **hard offset shadows** (`hard(n)` helper, no blur).
+- Game boxes stand upright **side by side with only the spine showing**, like a real shelf, with varied heights.
+- Buttons press down (shift 3 px, shadow shrinks).
+
+## Assets (all generated with fal.ai)
+
+All art comes from `mobile/scripts/gen-images.mjs`. Run it from `mobile/`:
+
+```bash
+node --env-file=../.env scripts/gen-images.mjs
+```
+
+It **skips files that already exist**, so it only pays for what's missing. To regenerate one image, delete that file and re-run. **Every call costs money**, so don't regenerate things nobody asked for.
+
+Which model is used for what (learned the hard way):
+
+| Asset | Model (fal endpoint) | Why |
+|---|---|---|
+| Spines `spine-*.png` (UNO, Pişti, Ticket to Ride) | Ideogram v2 (`fal-ai/ideogram/v2`), `aspect_ratio: '3:1'`, style `design` + `negative_prompt` against 3D/perspective | Exact 3:1 = the spine's shape, so nothing gets cropped. Good lettering. **Use this for all new spines.** |
+| Spines `spine-*.webp` (Catan, Chess, Monopoly, Risk, Okey, Tavla) | Recraft v3 (`fal-ai/recraft/v3/text-to-image`), `digital_illustration/pixel_art` | Older approach. Recraft maxes out at 2:1, so the app crops top/bottom. The user likes these; regenerate with Ideogram only if asked. |
+| Square emblems `<game>.jpg` (scanner result) | FLUX schnell (`fal-ai/flux/schnell`) | Cheap, no text needed. |
+| `logo.webp`, `qr.webp`, `bot.webp` | Recraft v3 pixel art | Good text + pixel style. The logo needs the brand `colors` palette passed, otherwise it comes out on white or off-theme. |
+
+**Spine rules:**
+
+- Generate them **horizontal at 3:1** with the title written horizontally. The app rotates them upright. (Models can't do vertical text.)
+- Prompt pattern: flat 2D, straight-on, fills the image edge to edge, ornate pixel frame, title in a central panel, "the only text is …", plus colours/motifs **taken from the real game's box** (look the real box up first).
+- **Check every result by eye.** Ideogram sometimes misspells or adds words. Turkish `İ` is hard: "PİŞTİ" came out as "PИŠTI" twice; writing the title as `Pişti` with letter-by-letter spelling fixed it. It also sometimes draws a 3D box or a checkerboard "transparency" pattern; the negative prompt helps, and re-rolling works.
+- In `GAMES`, keep `h = 3 * w`.
+
+### Adding a game
+
+1. Add square-emblem and spine jobs to `jobs` in `gen-images.mjs` (spine via `ideogram` + `SPINE3(...)` + `FLAT`). Run the script and check the images.
+2. Add `require`s to `img` and `spineImg` in `App.js`.
+3. Add it to `GAMES` with `w` (about 50–75) and `h = 3 * w`.
+4. Optionally add it to `SAVED` / `POPULAR`. It always appears in the full library.
+
+## Game Master chat
+
+- UI: `GameMasterButton` + `Chat` in `App.js`.
+- Backend seam: `askBot(messages)`. If `EXPO_PUBLIC_CHAT_URL` is set, it POSTs `{ messages: [{ role, content }, ...] }` there and expects `{ reply: "..." }`. Otherwise it returns a fixed demo reply.
+- Plan: connect it to Claude. **There is no free Claude API**: it is pay-per-token (the cheapest model, Claude Haiku 5.5, is about $0.10 / 1M input and $0.50 / 1M output tokens). The free claude.ai plan cannot be used from an app.
+- **The Claude API key must never be in the app bundle** (anyone could extract it). Build a small server (or serverless function) that holds the key, calls Claude, and is what `EXPO_PUBLIC_CHAT_URL` points to.
+
+## Verifying changes
+
+There are no automated tests yet. What has been used so far:
+
+```bash
+cd mobile
+npx expo export --platform web --output-dir /tmp/explayn-web   # must compile with no errors
+cd /tmp/explayn-web && python3 -m http.server 8765              # then open http://localhost:8765
+```
+
+Headless Chrome screenshots work too. Note that Chrome enforces a minimum window width of about 500 px, so narrow screenshots crop the right edge (the app itself is fine). The browser console warning "`useNativeDriver` is not supported" is expected on web and harmless. Not yet tested on a real phone.
+
+## Rules for agents
+
+- Read this file first; update it when you change behaviour, structure, models or rules.
+- Don't print, log or commit secrets. `.env` stays git-ignored.
+- fal.ai calls cost money: only generate what's needed, and look at every image before using it.
+- Keep the pixel-art / dark-wood look. No "cute" style.
+- Expo changes a lot between SDKs: check `mobile/AGENTS.md` and the versioned Expo docs before using an Expo API.
+
+## Decision log
+
+- **Phase 1 spec (original):** cute, cozy main menu with QR button, search button, Saved + Recently used shelves, fal.ai art. → Built, then **rejected as too cute**.
+- **Redesign:** real bookshelf, boxes standing side by side showing only spines, realistic pixel art. Kept.
+- All art (spines, QR icon, logo, Game Master portrait) must come from fal.ai. A separate fal.ai logo is used in the header.
+- Shelves changed to **SAVED + POPULAR**. Added the bigger search bar, the FULL LIBRARY view, and the Game Master as a floating round button with a pop-up chat.
+- Spine prompts are based on the real boxes (Catan, UNO, Ticket to Ride). Pişti has no box of its own (it's played with a standard İskambil deck), so its spine is a card-table design.
+- Spines were being cropped because they were generated at 2:1 → switched to **exact 3:1** (Ideogram) for UNO, Pişti and Ticket to Ride, and made every spine 3:1.
+- Tap behaviour: briefly "pull out, then tap again to open" → now a **single tap** pulls the box out and then opens the game page.
