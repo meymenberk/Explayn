@@ -20,7 +20,7 @@ function systemPrompt(game, section) {
   const rules = RULES[game];
   return `You are the Game Master for the board game ${name}. Answer only questions about ${name}; politely decline anything else. Keep answers short (a few sentences).${PLAIN}${LANG}` +
     (rules
-      ? ` Base your answers on the rulebook below and mention its page numbers (p. = page) when useful. If the rulebook does not cover the question, say so plainly and do not guess.\n\nRULEBOOK:\n${rules}`
+      ? ` Base your answers on the rulebook below and mention its page numbers (p. = page) or source section when useful. If the rulebook does not cover the question, say so plainly and do not guess.\n\nRULEBOOK:\n${rules}`
       : ' No rulebook is attached, so answer from general knowledge and say when you are unsure.') +
     (section ? `\n\nThe user is reading the section "${section.title}" right now; questions are probably about it. That section:\n${sectionText(section)}` : '');
 }

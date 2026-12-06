@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { askBot } from '../api/askBot';
+import { sourceRef } from '../data/rules';
 import { C, GAMES, hard, img } from '../constants/data';
 import { shared } from '../styles';
 import PixelButton from './PixelButton';
@@ -40,7 +41,7 @@ export default function Chat({ visible, onClose, game, section }) {
         </View>
         <ScrollView style={s.chatLog} contentContainerStyle={{ gap: 8, padding: 10 }}>
           <Text style={[s.bubble, s.botBubble]}>
-            {name ? `I'm your Game Master for ${name}.${section ? ` You're reading "${section.title}" (p. ${section.pages.join(', ')}). Ask me anything about it.` : ' Ask me about setup, turns, scoring or edge cases.'}` : 'Ask me about any rule: setup, turns, scoring, edge cases.'}
+            {name ? `I'm your Game Master for ${name}.${section ? ` You're reading "${section.title}" (${sourceRef(section)}). Ask me anything about it.` : ' Ask me about setup, turns, scoring or edge cases.'}` : 'Ask me about any rule: setup, turns, scoring, edge cases.'}
           </Text>
           {messages.map((m, i) => (
             <Text key={i} style={[s.bubble, m.role === 'user' ? s.userBubble : s.botBubble]}>{m.content}</Text>
