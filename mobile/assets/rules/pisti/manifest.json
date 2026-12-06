@@ -1,0 +1,86 @@
+[
+ {
+  "key": "card_jack",
+  "file": "card_jack.webp",
+  "what": "Jack of spades",
+  "model": "fal-ai/recraft/v3 (art) + drawn card faces",
+  "prompt": "jack_art: Classic playing card court figure of the Jack of Spades: a young page in a black and red tunic with a gold collar, holding a sword upright, head and torso, calm face with clean features, centered, flat 2D illustration on a plain pure white background, nothing else, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ },
+ {
+  "key": "card_2_clubs",
+  "file": "card_2_clubs.webp",
+  "what": "Two of clubs",
+  "model": "drawn card face (no model)",
+  "prompt": null
+ },
+ {
+  "key": "card_10_diamonds",
+  "file": "card_10_diamonds.webp",
+  "what": "Ten of diamonds",
+  "model": "drawn card face (no model)",
+  "prompt": null
+ },
+ {
+  "key": "card_ace",
+  "file": "card_ace.webp",
+  "what": "Ace of spades",
+  "model": "drawn card face (no model)",
+  "prompt": null
+ },
+ {
+  "key": "card_back",
+  "file": "card_back.webp",
+  "what": "Card back",
+  "model": "fal-ai/ideogram/v2 (art) + drawn card faces",
+  "prompt": "back_art: Seamless ornate playing card back pattern, dark red and gold symmetrical damask lattice, flat 2D, fills the entire image edge to edge, no text, no border, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ },
+ {
+  "key": "deck_fan",
+  "file": "deck_fan.webp",
+  "what": "A fanned standard 52-card deck (13 cards shown)",
+  "model": "fal-ai/recraft/v3 (art) + drawn card faces",
+  "prompt": "jack_art: Classic playing card court figure of the Jack of Spades: a young page in a black and red tunic with a gold collar, holding a sword upright, head and torso, calm face with clean features, centered, flat 2D illustration on a plain pure white background, nothing else, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ },
+ {
+  "key": "ex_deal",
+  "file": "ex_deal.webp",
+  "what": "Deal: 4 cards to each of 2 players, 4 on the table with the top one face up, the stock beside",
+  "model": "fal-ai/ideogram/v2 + fal-ai/ideogram/v2 + fal-ai/recraft/v3 (art) + drawn card faces",
+  "prompt": "table: Top-down flat view of a dark green felt card table surface, fine felt texture with subtle pixel noise, framed by a dark walnut wood rim along the top and bottom edges, nothing on the table, no cards, no text, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | back_art: Seamless ornate playing card back pattern, dark red and gold symmetrical damask lattice, flat 2D, fills the entire image edge to edge, no text, no border, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | jack_art: Classic playing card court figure of the Jack of Spades: a young page in a black and red tunic with a gold collar, holding a sword upright, head and torso, calm face with clean features, centered, flat 2D illustration on a plain pure white background, nothing else, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ },
+ {
+  "key": "ex_capture",
+  "file": "ex_capture.webp",
+  "what": "A 7 played on a pile topped by a 7 captures the pile",
+  "model": "fal-ai/ideogram/v2 + fal-ai/ideogram/v2 + fal-ai/recraft/v3 (art) + drawn card faces",
+  "prompt": "table: Top-down flat view of a dark green felt card table surface, fine felt texture with subtle pixel noise, framed by a dark walnut wood rim along the top and bottom edges, nothing on the table, no cards, no text, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | back_art: Seamless ornate playing card back pattern, dark red and gold symmetrical damask lattice, flat 2D, fills the entire image edge to edge, no text, no border, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | jack_art: Classic playing card court figure of the Jack of Spades: a young page in a black and red tunic with a gold collar, holding a sword upright, head and torso, calm face with clean features, centered, flat 2D illustration on a plain pure white background, nothing else, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ },
+ {
+  "key": "ex_pisti",
+  "file": "ex_pisti.webp",
+  "what": "The pile is a single 5 and the next player plays a 5: pişti",
+  "model": "fal-ai/ideogram/v2 + fal-ai/ideogram/v2 + fal-ai/recraft/v3 (art) + drawn card faces",
+  "prompt": "table: Top-down flat view of a dark green felt card table surface, fine felt texture with subtle pixel noise, framed by a dark walnut wood rim along the top and bottom edges, nothing on the table, no cards, no text, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | back_art: Seamless ornate playing card back pattern, dark red and gold symmetrical damask lattice, flat 2D, fills the entire image edge to edge, no text, no border, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | jack_art: Classic playing card court figure of the Jack of Spades: a young page in a black and red tunic with a gold collar, holding a sword upright, head and torso, calm face with clean features, centered, flat 2D illustration on a plain pure white background, nothing else, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ },
+ {
+  "key": "ex_jack_capture",
+  "file": "ex_jack_capture.webp",
+  "what": "A jack takes the whole pile",
+  "model": "fal-ai/ideogram/v2 + fal-ai/ideogram/v2 + fal-ai/recraft/v3 (art) + drawn card faces",
+  "prompt": "table: Top-down flat view of a dark green felt card table surface, fine felt texture with subtle pixel noise, framed by a dark walnut wood rim along the top and bottom edges, nothing on the table, no cards, no text, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | back_art: Seamless ornate playing card back pattern, dark red and gold symmetrical damask lattice, flat 2D, fills the entire image edge to edge, no text, no border, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | jack_art: Classic playing card court figure of the Jack of Spades: a young page in a black and red tunic with a gold collar, holding a sword upright, head and torso, calm face with clean features, centered, flat 2D illustration on a plain pure white background, nothing else, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ },
+ {
+  "key": "ex_jack_pisti",
+  "file": "ex_jack_pisti.webp",
+  "what": "A jack played on a single jack: double pişti",
+  "model": "fal-ai/ideogram/v2 + fal-ai/ideogram/v2 + fal-ai/recraft/v3 (art) + drawn card faces",
+  "prompt": "table: Top-down flat view of a dark green felt card table surface, fine felt texture with subtle pixel noise, framed by a dark walnut wood rim along the top and bottom edges, nothing on the table, no cards, no text, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | back_art: Seamless ornate playing card back pattern, dark red and gold symmetrical damask lattice, flat 2D, fills the entire image edge to edge, no text, no border, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | jack_art: Classic playing card court figure of the Jack of Spades: a young page in a black and red tunic with a gold collar, holding a sword upright, head and torso, calm face with clean features, centered, flat 2D illustration on a plain pure white background, nothing else, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ },
+ {
+  "key": "ex_scoring",
+  "file": "ex_scoring.webp",
+  "what": "A captured pile and its point cards (aces, jacks, 2 of clubs, 10 of diamonds)",
+  "model": "fal-ai/ideogram/v2 + fal-ai/ideogram/v2 + fal-ai/recraft/v3 (art) + drawn card faces",
+  "prompt": "table: Top-down flat view of a dark green felt card table surface, fine felt texture with subtle pixel noise, framed by a dark walnut wood rim along the top and bottom edges, nothing on the table, no cards, no text, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | back_art: Seamless ornate playing card back pattern, dark red and gold symmetrical damask lattice, flat 2D, fills the entire image edge to edge, no text, no border, detailed realistic pixel art, crisp pixels, muted natural colors, not cute | jack_art: Classic playing card court figure of the Jack of Spades: a young page in a black and red tunic with a gold collar, holding a sword upright, head and torso, calm face with clean features, centered, flat 2D illustration on a plain pure white background, nothing else, detailed realistic pixel art, crisp pixels, muted natural colors, not cute"
+ }
+]
