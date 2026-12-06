@@ -10,7 +10,7 @@ A mobile app that explains board games. Scan the QR code on a game's box (or pic
 |---|---|
 | Main menu | Done (demo). Pixel-art bookshelf, search, QR scan (simulated), full library, Game Master chat (live, free AI), **+ ADD NEW GAME** (demo-only: opens the camera, the photo is discarded). |
 | Game page | Catan done as a rulebook: carved wood header, info card, video area (placeholder), summary, contents with jump, every chapter of `src/content/catan.js` on parchment with card-image cost rows and a per-chapter Ask button. Other games show COMING SOON. See [Game page](#game-page). |
-| Rule videos | Not started. |
+| Rule videos | Catan and Pişti have a how-to-play video (`mobile/assets/videos/`, H.264 1080p, set via `video` in `src/data/gameInfo.js`). Other games: none yet. |
 | Game Master chat backend | Working (demo grade). Free keyless Pollinations AI, game-aware with an attached rulebook; rulebooks for Catan and Pişti, built from `src/content/catan.js` / `pisti.js` (see [Game Master chat](#game-master-chat)). |
 | Real QR scanning (camera) | Not started. The scanner is simulated and always "finds" Catan. |
 
@@ -74,7 +74,7 @@ If you add real navigation, Expo Router is the recommended way (see `mobile/AGEN
 
 Top to bottom:
 
-1. **Logo** (`logo.webp`, fal.ai). In the full library a ◀ BACK button sits on the right.
+1. **Logo** (`explayn-logo.webp`, the official Explayn logo supplied by the user, trimmed; shown on a cream plaque so the dark-green wordmark reads on the dark wood). In the full library a ◀ BACK button sits on the right. The old fal.ai `logo.webp` is no longer used.
 2. **Search bar**: big, full width, always visible. Filters every shelf on screen by game name (case-insensitive substring). ✕ clears it.
 3. **SCAN A BOX** panel → opens the scanner modal. Demo: a green line sweeps for 2 s, then "FOUND: CATAN" → OPEN GAME goes straight to the game page.
 4. **Bookcase** with two shelves: **SAVED** and **POPULAR**.

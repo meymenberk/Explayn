@@ -19,13 +19,14 @@ export const GAME_INFO = {
     age: '10+',
     designer: 'Klaus Teuber',
     year: 1995,
-    video: null,
+    video: require('../../assets/videos/catan.mp4'),
     rules: { book: CATAN, images: CATAN_IMG, subtitle: 'RULEBOOK', source: bookPages },
     titlePlate: require('../../assets/images/title-catan.png'), // carved header title (fal.ai); without it the name is engraved text
-  },  pisti: {
+  },
+  pisti: {
     players: '2–4', // pagat.com: 4 in two teams is the standard game; 2, 3 or 4 playing alone are variants
     designer: 'Traditional',
-    video: null,
+    video: require('../../assets/videos/pisti.mp4'),
     rules: { book: PISTI, images: PISTI_IMG, subtitle: 'RULES', source: webRef('pagat.com') },
     titlePlate: require('../../assets/images/title-pisti.png'), // carved "pişti" (fal.ai Ideogram)
   },
