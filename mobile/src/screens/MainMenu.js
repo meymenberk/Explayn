@@ -8,7 +8,7 @@ import { shared } from '../styles';
 import Library from './Library';
 
 // The scrolling menu: logo, search, then either the main shelves or the full library.
-export default function MainMenu({ query, setQuery, library, setLibrary, onScan, selected, onShelfPress }) {
+export default function MainMenu({ query, setQuery, library, setLibrary, onScan, onAddPhoto, selected, onShelfPress }) {
   const match = (id) => GAMES[id].name.toLowerCase().includes(query.trim().toLowerCase());
   const all = Object.keys(GAMES).filter(match);
   const rows = Array.from({ length: Math.max(1, Math.ceil(all.length / PER_SHELF)) }, (_, i) => all.slice(i * PER_SHELF, (i + 1) * PER_SHELF));
@@ -41,7 +41,7 @@ export default function MainMenu({ query, setQuery, library, setLibrary, onScan,
             </View>
 
             <PixelButton big label="▦ FULL LIBRARY" onPress={() => setLibrary(true)} style={s.libraryBtn} />
-            <AddGameButton />
+            <AddGameButton onPhoto={onAddPhoto} />
           </>
         )}
       </ScrollView>
