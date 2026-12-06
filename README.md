@@ -116,6 +116,7 @@ Look: **realistic pixel art**, dark wood bookcase. Not cute (the first "cute" ve
 - Game boxes stand upright **side by side with only the spine showing**, like a real shelf, with varied heights.
 - Buttons press down (shift 3 px, shadow shrinks).
 - **Native-safe styles (RN 0.88):** use `StyleSheet.absoluteFill`, never `absoluteFillObject` (removed on native, still works on web, so the bug only shows on a phone: the view loses `position:'absolute'` and lays out in the flow). No `ImageBackground` (deprecated): use a `View` plus an absolute `Image`. Absolute overlays in `App.js` live inside a plain `View` (`stage`) that sits inside the `SafeAreaView`.
+- **Images on the rulebook pages:** `Pic` in `components/rules/Blocks.js` measures its container (`onLayout`) and sets an explicit width and height from the image's real size (`Image.resolveAssetSource`). Do not use `aspectRatio` + `maxWidth` (native sizes the box from the unclamped width and leaves a tall empty frame around portrait cards). Borders go on a wrapper `View`, not on the `Image`. Cost-row result pictures use `Inline` (fixed height, width from the real ratio).
 
 ## Assets (all generated with fal.ai)
 

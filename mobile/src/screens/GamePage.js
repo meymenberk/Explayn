@@ -153,7 +153,7 @@ const s = StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 10, paddingVertical: 8, borderBottomWidth: 4, borderBottomColor: '#000' },
   titleBox: { flex: 1, alignItems: 'center', gap: 4 },
   // Carved plate (fal.ai, 3:1) sunk into the plank: dark top/left wall, lit bottom/right lip.
-  plate: { width: 150, height: 50, borderWidth: 2, borderTopColor: '#140B05', borderLeftColor: '#140B05', borderBottomColor: C.woodLight, borderRightColor: C.woodLight },
+  plate: { width: 151, height: 53, borderWidth: 2, borderTopColor: '#140B05', borderLeftColor: '#140B05', borderBottomColor: C.woodLight, borderRightColor: C.woodLight },
   title: { fontFamily: F, fontSize: 20 },
   subtitle: { fontFamily: F, fontSize: 8, letterSpacing: 2 },
   // The same walnut forms rails left/right and a base plank under the reading well.
