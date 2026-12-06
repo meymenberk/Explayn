@@ -44,7 +44,7 @@ export const PISTI = {
         { type: 'p', text: 'Once the deck is put back together, the dealer places 4 cards face down in the centre, then hands 4 cards to each player in turn, beginning on the dealer’s right; the dealer is served last.' },
         { type: 'p', text: 'The undealt cards form the stock, set face down at the side. Its last card, the non-jack picked during the cut, is turned face up and slid sideways under the stock where all players can see it.' },
         { type: 'p', text: 'To open the pile, the dealer flips one of the 4 centre cards. A jack cannot open it, so further centre cards are flipped until a non-jack appears. Should all 4 be jacks, the cards are dealt again.' },
-        { type: 'image', key: 'ex_deal', caption: '4 cards to each player, 4 to the middle with the top one face up' },
+        { type: 'image', key: 'ex_deal', caption: '4 cards to each player (two players shown), 4 to the middle with the top one face up' },
       ],
     },
     {
@@ -64,7 +64,7 @@ export const PISTI = {
         { type: 'image', key: 'ex_capture', caption: 'A matching card takes the pile' },
         { type: 'example', title: 'Example', text: 'The pile is topped by a 7. You play a 7 and your team takes every card in the pile. If you had played a 9 instead, the 9 would just sit on top and the next player would need a 9 or a jack.' },
         { type: 'image', key: 'card_jack', caption: 'A jack takes any pile' },
-        { type: 'example', title: 'Example', text: 'A pile of five cards is topped by a queen. You play a jack and take all six cards.', image: 'ex_jack_capture' },
+        { type: 'example', title: 'Example', text: 'A pile of five cards is topped by the 9 of spades. You play a jack and take all six cards.', image: 'ex_jack_capture' },
         { type: 'p', text: 'Captured cards are kept face down in front of one member of the team. After a capture the table is empty, and the next player starts a new pile with any card.' },
         { type: 'p', text: 'The team that makes the first capture also gets the cards dealt face down to the middle at the start. Both partners may look at them; the other team may not.' },
       ],
@@ -84,7 +84,7 @@ export const PISTI = {
       ref: 'Pişti',
       blocks: [
         { type: 'p', text: 'A pişti happens when the pile holds just one card and the next player wins it with a card of matching rank (a jack does not count for this). It earns that team 10 extra points. To remember it at scoring time, the winning card is kept face up among the team’s captured cards.' },
-        { type: 'example', title: 'Example', text: 'Your opponent starts a new pile with a 4. You play a 4 and take it: pişti, 10 points.', image: 'ex_pisti' },
+        { type: 'example', title: 'Example', text: 'Your opponent starts a new pile with a 5. You play a 5 and take it: pişti, 10 points.', image: 'ex_pisti' },
         { type: 'p', text: 'Double pişti: if the pile is a single jack and you take it with another jack, it scores 20 points.' },
         { type: 'image', key: 'ex_jack_pisti', caption: 'A jack on a lone jack: double pişti (20)' },
         { type: 'p', text: 'A pişti can happen at any point in the hand, with two exceptions: the very first card of the hand (played by the player on the dealer’s right, taking the starting middle cards) and the very last card of the hand (played by the dealer) never score a pişti.' },
@@ -110,7 +110,7 @@ export const PISTI = {
         },
         { type: 'image', key: 'card_ace', caption: 'Every ace is worth 1 point' },
         { type: 'p', text: 'Without piştis, a hand is worth 16 points in total. If both teams take exactly 26 cards, nobody gets the 3 points for most cards.' },
-        { type: 'example', title: 'Example', text: 'Your team captured 30 cards, including 3 jacks, 2 aces and the 10, and made one pişti: 3 + 2 + 3 + 3 (most cards) + 10 = 21 points. The other team, with 22 cards, 1 jack, 2 aces and the 2, scores 1 + 2 + 2 = 5. Together that is the 16 card points plus the 10 for the pişti.', image: 'ex_scoring' },
+        { type: 'example', title: 'Example', text: 'Your team captured 30 cards, including 2 aces, 2 jacks, the 2 and the 10, and made one pişti: 2 + 2 + 2 + 3 + 3 (most cards) + 10 = 22 points. The other team, with 22 cards including the other 2 aces and 2 jacks, scores 2 + 2 = 4. Together that is the 16 card points plus the 10 for the pişti.', image: 'ex_scoring' },
       ],
     },
     {
